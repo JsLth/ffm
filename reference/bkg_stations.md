@@ -162,97 +162,29 @@ Other points of interest:
 ``` r
 # Get all long-distance train stations
 bkg_stations(verkehrsm %LIKE% "%Fernzug%", art == "Station")
-#> Simple feature collection with 137 features and 13 fields
-#> Geometry type: POINT
-#> Dimension:     XY
-#> Bounding box:  xmin: 4118289 ymin: 2699754 xmax: 4630711 ymax: 3532670
-#> Projected CRS: ETRS89-extended / LAEA Europe
-#> # A tibble: 137 × 14
-#>    stop_id     name  parent_st verkehrsm art   tag_f_awo tag_f_wo ars   gemeinde
-#>    <chr>       <chr> <chr>     <chr>     <chr>     <int>    <int> <chr> <chr>   
-#>  1 de:08136:1… Aale… NA        Fernzug,… Stat…       154      151 0813… Aalen   
-#>  2 de:08211:1… Bade… NA        Bus, Fer… Stat…       613      551 0821… Baden-B…
-#>  3 de:08115:7… Böbl… NA        Bus, Fer… Stat…       985      879 0811… Böbling…
-#>  4 de:08115:4… Bond… NA        Bus, Fer… Stat…       195      172 0811… Bondorf 
-#>  5 de:08127:2… Crai… NA        Fernzug,… Stat…        81       78 0812… Crailsh…
-#>  6 de:08136:2… Ellw… NA        Fernzug,… Stat…        51       52 0813… Ellwang…
-#>  7 de:08335:6… Enge… NA        Bus, Fer… Stat…       232      204 0833… Engen   
-#>  8 de:08237:7… Euti… NA        Bus, Fer… Stat…       123      104 0823… Eutinge…
-#>  9 de:08115:5… Gäuf… NA        Bus, Fer… Stat…       147      128 0811… Gäufeld…
-#> 10 de:08117:1… Göpp… NA        Bus, Fer… Stat…       791      684 0811… Göpping…
-#> # ℹ 127 more rows
-#> # ℹ 5 more variables: verwaltung <chr>, kreis <chr>, regierungs <chr>,
-#> #   bundesland <chr>, geometry <POINT [m]>
+#> Error in httr2::req_perform(req): Failed to perform HTTP request.
+#> Caused by error in `curl::curl_fetch_memory()`:
+#> ! Timeout was reached [sgx.geodatenzentrum.de]:
+#> Connection timed out after 10002 milliseconds
 
 # Get all platforms of long-distance train stations
 bkg_stations(verkehrsm %LIKE% "%Fernzug%", art == "Haltestelle")
-#> Simple feature collection with 543 features and 13 fields
-#> Geometry type: POINT
-#> Dimension:     XY
-#> Bounding box:  xmin: 4045363 ymin: 2699754 xmax: 4630650 ymax: 3534754
-#> Projected CRS: ETRS89-extended / LAEA Europe
-#> # A tibble: 543 × 14
-#>    stop_id     name  parent_st verkehrsm art   tag_f_awo tag_f_wo ars   gemeinde
-#>    <chr>       <chr> <chr>     <chr>     <chr>     <int>    <int> <chr> <chr>   
-#>  1 de:08136:1… Aale… de:08136… Fernzug,… Halt…        43       42 0813… Aalen   
-#>  2 de:08136:1… Aale… de:08136… Fernzug,… Halt…        33       35 0813… Aalen   
-#>  3 ::stop0162… Aale… de:08136… Bus, Fer… Halt…        NA       NA 0813… Aalen   
-#>  4 de:08211:1… Bade… de:08211… Fernzug,… Halt…        25       23 0821… Baden-B…
-#>  5 de:08211:1… Bade… de:08211… Fernzug,… Halt…        27       25 0821… Baden-B…
-#>  6 de:08211:1… Bahn… de:08211… Fernzug,… Halt…        50       47 0821… Baden-B…
-#>  7 de:08115:7… Böbl… de:08115… Fernzug,… Halt…        61       56 0811… Böbling…
-#>  8 de:08115:7… Böbl… de:08115… Fernzug,… Halt…       103       98 0811… Böbling…
-#>  9 de:08115:4… Bond… de:08115… Fernzug,… Halt…        45       41 0811… Bondorf 
-#> 10 de:08115:4… Bond… de:08115… Fernzug,… Halt…        53       48 0811… Bondorf 
-#> # ℹ 533 more rows
-#> # ℹ 5 more variables: verwaltung <chr>, kreis <chr>, regierungs <chr>,
-#> #   bundesland <chr>, geometry <POINT [m]>
+#> Error in httr2::req_perform(req): Failed to perform HTTP request.
+#> Caused by error in `curl::curl_fetch_memory()`:
+#> ! Timeout was reached [sgx.geodatenzentrum.de]:
+#> Connection timed out after 10002 milliseconds
 
 # Get all stops with high traffic
 bkg_stations(tag_f_awo > 1000, art == "Station")
-#> Simple feature collection with 463 features and 13 fields
-#> Geometry type: POINT
-#> Dimension:     XY
-#> Bounding box:  xmin: 4042093 ymin: 2751521 xmax: 4584718 ymax: 3520149
-#> Projected CRS: ETRS89-extended / LAEA Europe
-#> # A tibble: 463 × 14
-#>    stop_id     name  parent_st verkehrsm art   tag_f_awo tag_f_wo ars   gemeinde
-#>    <chr>       <chr> <chr>     <chr>     <chr>     <int>    <int> <chr> <chr>   
-#>  1 de:08426:6… Bibe… NA        Bus, Zug… Stat…      1017      849 0842… Biberac…
-#>  2 de:08116:2… Essl… NA        Bus       Stat…      1025      909 0811… Essling…
-#>  3 de:08311:6… Frei… NA        Bus, Hoc… Stat…      1538     1379 0831… Freibur…
-#>  4 de:08221:1… Heid… NA        Bus       Stat…      1239     1126 0822… Heidelb…
-#>  5 de:08221:1… Heid… NA        Bus, Str… Stat…      1614     1484 0822… Heidelb…
-#>  6 de:08221:1… Heid… NA        Bus, Hoc… Stat…      1999     1807 0822… Heidelb…
-#>  7 de:08221:1… Heid… NA        Bus       Stat…      1274     1148 0822… Heidelb…
-#>  8 de:08221:1… Heid… NA        Bus       Stat…      1234     1119 0822… Heidelb…
-#>  9 de:08221:1… Heid… NA        Bus, Str… Stat…      1262     1145 0822… Heidelb…
-#> 10 de:08121:1… Heil… NA        Bus, S-B… Stat…      1030      908 0812… Heilbro…
-#> # ℹ 453 more rows
-#> # ℹ 5 more variables: verwaltung <chr>, kreis <chr>, regierungs <chr>,
-#> #   bundesland <chr>, geometry <POINT [m]>
+#> Error in httr2::req_perform(req): Failed to perform HTTP request.
+#> Caused by error in `curl::curl_fetch_memory()`:
+#> ! Timeout was reached [sgx.geodatenzentrum.de]:
+#> Connection timed out after 10001 milliseconds
 
 # Get all bus stops with low traffic
 bkg_stations(tag_f_awo < 1, verkehrsm %LIKE% "%Bus%", art == "Station")
-#> Simple feature collection with 428 features and 13 fields
-#> Geometry type: POINT
-#> Dimension:     XY
-#> Bounding box:  xmin: 4051619 ymin: 2713127 xmax: 4640909 ymax: 3504994
-#> Projected CRS: ETRS89-extended / LAEA Europe
-#> # A tibble: 428 × 14
-#>    stop_id     name  parent_st verkehrsm art   tag_f_awo tag_f_wo ars   gemeinde
-#>    <chr>       <chr> <chr>     <chr>     <chr>     <int>    <int> <chr> <chr>   
-#>  1 de:08136:1… Ebna… NA        Bus       Stat…         0        2 0813… Aalen   
-#>  2 de:08417:3… Onst… NA        Bus       Stat…         0        1 0841… Albstadt
-#>  3 de:08417:3… Onst… NA        Bus       Stat…         0        2 0841… Albstadt
-#>  4 de:08119:6… Klei… NA        Bus       Stat…         0        2 0811… Aspach  
-#>  5 de:08119:5… Lipp… NA        Bus       Stat…         0        2 0811… Auenwald
-#>  6 de:08425:2… Blau… NA        Bus       Stat…         0        1 0842… Blaubeu…
-#>  7 de:08425:2… Blau… NA        Bus       Stat…         0        1 0842… Blaubeu…
-#>  8 de:08115:4… Böbl… NA        Bus       Stat…         0        1 0811… Böbling…
-#>  9 de:08337:6… Bonn… NA        Bus       Stat…         0        1 0833… Bonndor…
-#> 10 de:08337:5… Günd… NA        Bus       Stat…         0        1 0833… Bonndor…
-#> # ℹ 418 more rows
-#> # ℹ 5 more variables: verwaltung <chr>, kreis <chr>, regierungs <chr>,
-#> #   bundesland <chr>, geometry <POINT [m]>
+#> Error in httr2::req_perform(req): Failed to perform HTTP request.
+#> Caused by error in `curl::curl_fetch_memory()`:
+#> ! Timeout was reached [sgx.geodatenzentrum.de]:
+#> Connection timed out after 10003 milliseconds
 ```

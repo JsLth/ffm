@@ -149,5 +149,10 @@ Other points of interest:
 ``` r
 # Get all border crossings in Bavaria
 crossings <- bkg_crossings(bundesland == "Bayern")
+#> Error in httr2::req_perform(req): Failed to perform HTTP request.
+#> Caused by error in `curl::curl_fetch_memory()`:
+#> ! Timeout was reached [sgx.geodatenzentrum.de]:
+#> Connection timed out after 10002 milliseconds
 plot(crossings$geometry, pch = 16)
+#> Error: object 'crossings' not found
 ```

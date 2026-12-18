@@ -246,7 +246,14 @@ cgn <- st_sfc(st_point(c(6.956944, 50.938056)), crs = 4326)
 cgn <- st_buffer(st_transform(cgn, 3035), dist = 500)
 
 cgn_names <- bkg_geonames(poly = cgn)
+#> Error in httr2::req_perform(req, path = tempf): Failed to perform HTTP request.
+#> Caused by error in `curl::curl_fetch_disk()`:
+#> ! Timeout was reached [sgx.geodatenzentrum.de]:
+#> Connection timed out after 10002 milliseconds
 st_geometry(cgn_names) <- st_centroid(st_geometry(cgn_names))
+#> Error: object 'cgn_names' not found
 cgn_names <- cgn_names[lengths(st_intersects(cgn_names, cgn)) > 0, ]
+#> Error: object 'cgn_names' not found
 ggplot(cgn_names) + geom_sf_text(aes(label = name)) + theme_void()
+#> Error: object 'cgn_names' not found
 ```

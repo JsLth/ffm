@@ -1,10 +1,10 @@
-pandoc: 3.1.11
-pkgdown: 2.2.0
+pandoc: 3.8.3
+pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   caching: caching.html
   filters: filters.html
-last_built: 2026-01-30T20:46Z
+last_built: 2026-12-18T12:36Z
 urls:
   reference: https://jslth.github.io/ffm/reference
   article: https://jslth.github.io/ffm/articles

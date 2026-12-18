@@ -28,6 +28,7 @@ In case of a static data download, the first call will always download
 fresh data.
 
 ``` r
+
 system.time(bkg_nuts(level = "3"))
 #>    user  system elapsed 
 #>    0.05    0.03    4.41
@@ -37,6 +38,7 @@ Subsequent calls will have significantly reduced time because the
 downloaded file is directly read from the cache.
 
 ``` r
+
 system.time(bkg_nuts(level = "3"))
 #>    user  system elapsed 
 #>    0.05    0.00    0.09
@@ -46,6 +48,7 @@ In case you need to re-download the data, you can use the `update_cache`
 argument.
 
 ``` r
+
 system.time(bkg_nuts(level = "3", update_cache = TRUE))
 #>    user  system elapsed 
 #>    0.05    0.02    4.72
@@ -60,6 +63,7 @@ The most common datasets are already included in `ffm`. These include
 scale of 1:5,000,000.
 
 ``` r
+
 bkg_krs
 #> Simple feature collection with 400 features and 24 fields
 #> Geometry type: MULTIPOLYGON
@@ -84,6 +88,7 @@ bkg_krs
 ```
 
 ``` r
+
 bkg_nuts2
 #> Simple feature collection with 38 features and 6 fields
 #> Geometry type: MULTIPOLYGON

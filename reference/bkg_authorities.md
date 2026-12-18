@@ -152,18 +152,8 @@ bkg_authorities(
   uebergeord %LIKE% "%Cottbus",
   uebergeord %LIKE% "Landgericht%"
 )
-#> Simple feature collection with 6 features and 5 fields
-#> Geometry type: MULTIPOLYGON
-#> Dimension:     XY
-#> Bounding box:  xmin: 4532108 ymin: 3145434 xmax: 4650859 ymax: 3262405
-#> Projected CRS: ETRS89-extended / LAEA Europe
-#> # A tibble: 6 × 6
-#>   id            dest_ge_nr mjbw_ge_nr uebergeord name                   geometry
-#>   <chr>         <chr>      <chr>      <chr>      <chr>        <MULTIPOLYGON [m]>
-#> 1 gerichte_amt… 121104     22010104   Landgeric… Amts… (((4555550 3212841, 4555…
-#> 2 gerichte_amt… 121302     22010106   Landgeric… Amts… (((4553875 3257338, 4554…
-#> 3 gerichte_amt… 121101     22010101   Landgeric… Amts… (((4537996 3199068, 4538…
-#> 4 gerichte_amt… 121102     22010160   Landgeric… Amts… (((4625944 3222238, 4625…
-#> 5 gerichte_amt… 121102     22010102   Landgeric… Amts… (((4622937 3211905, 4623…
-#> 6 gerichte_amt… 121105     22010105   Landgeric… Amts… (((4583233 3187580, 4583…
+#> Error in httr2::req_perform(req): Failed to perform HTTP request.
+#> Caused by error in `curl::curl_fetch_memory()`:
+#> ! Timeout was reached [sgx.geodatenzentrum.de]:
+#> Connection timed out after 10002 milliseconds
 ```

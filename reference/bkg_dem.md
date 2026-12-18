@@ -49,11 +49,16 @@ record](https://mis.bkg.bund.de/trefferanzeige?docuuid=B567ABDA-10CD-4335-83EA-8
 
 ``` r
 library(sf)
-#> Linking to GEOS 3.12.1, GDAL 3.8.4, PROJ 9.4.0; sf_use_s2() is TRUE
+#> Linking to GEOS 3.14.1, GDAL 3.12.2, PROJ 9.7.1; sf_use_s2() is TRUE
 
 # Elevation around Hanover
 han <- st_sfc(st_point(c(9.738611, 52.374444)), crs = 4326)
 han <- st_buffer(st_transform(han, 3035), dist = 2000)
 dem <- bkg_dem(bbox = han)
+#> Error in httr2::req_perform(req, path = tempf): Failed to perform HTTP request.
+#> Caused by error in `curl::curl_fetch_disk()`:
+#> ! Timeout was reached [sgx.geodatenzentrum.de]:
+#> Connection timed out after 10002 milliseconds
 terra::plot(dem)
+#> Error in h(simpleError(msg, call)): error in evaluating the argument 'x' in selecting a method for function 'plot': object 'dem' not found
 ```

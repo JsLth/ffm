@@ -152,5 +152,10 @@ Other points of interest:
 ``` r
 # Get the kilometrage of the A2 motorway
 a2 <- bkg_kilometrage(bez == "A2")
+#> Error in httr2::req_perform(req): Failed to perform HTTP request.
+#> Caused by error in `curl::curl_fetch_memory()`:
+#> ! Timeout was reached [sgx.geodatenzentrum.de]:
+#> Connection timed out after 10002 milliseconds
 plot(a2["kilometer"], pch = 16)
+#> Error in h(simpleError(msg, call)): error in evaluating the argument 'x' in selecting a method for function 'plot': object 'a2' not found
 ```

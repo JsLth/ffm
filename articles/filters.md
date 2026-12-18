@@ -9,6 +9,7 @@ of the name of a column in the output, an operator (e.g. `==`), and a
 right-hand side consisting of values to filter. It can look like this:
 
 ``` r
+
 bkg_admin(gen == "Berlin")
 #> Simple feature collection with 1 feature and 25 fields
 #> Geometry type: MULTIPOLYGON
@@ -35,6 +36,7 @@ argument to control how many rows should be queried. In the following
 example you can get a glance at how the output is structured.
 
 ``` r
+
 bkg_admin(max = 10)
 #> Simple feature collection with 10 features and 25 fields
 #> Geometry type: MULTIPOLYGON
@@ -67,6 +69,7 @@ operators that can be used: `==`, `!=`, `<`, `>`, `<=`, `>=`, `%LIKE%`,
 and will emit an error:
 
 ``` r
+
 bkg_admin(bem && 1)
 #> Error in `FUN()`:
 #> ! Operator `&&` is not supported in `bem && 1`.
@@ -78,6 +81,7 @@ While most operators are equivalent to their use in R, `%LIKE%` and
 Instead of `*`, it uses `%` as a wildcard operator.
 
 ``` r
+
 bkg_admin(gen %LIKE% "Ber%")
 #> Simple feature collection with 4 features and 25 fields
 #> Geometry type: MULTIPOLYGON
@@ -107,6 +111,7 @@ geometry. You can do this by either providing a rectangular box,
 e.g. like this:
 
 ``` r
+
 bbox <- c(xmin = 700000, ymin = 5900000, xmax = 850000, ymax = 6000000)
 
 bkg_admin(bbox = bbox, predicate = "intersects")
@@ -140,6 +145,7 @@ package. Using polygons you can provide much more complex geometries to
 filter by.
 
 ``` r
+
 bbox <- sf::st_bbox(c(xmin = 700000, ymin = 5900000, xmax = 850000, ymax = 6000000))
 poly <- sf::st_as_sfc(bbox)
 
@@ -184,11 +190,13 @@ servers. You can compare how filters look like by using the
 function:
 
 ``` r
+
 wfs_filter(gen == "Berlin", lang = "cql")
 #> gen = 'Berlin'
 ```
 
 ``` r
+
 wfs_filter(gen == "Berlin", lang = "xml")
 #> <fes:Filter>
 #>   <fes:PropertyIsEqualTo>
@@ -206,6 +214,7 @@ load the federal state of Baden Wurttemberg and try to retrieve all
 districts that intersect its geometry.
 
 ``` r
+
 bw <- bkg_admin(sn_l == "08", gf == 4, level = "lan")
 
 bkg_wfs(
@@ -228,6 +237,7 @@ Using XML queries, the complex spatial filter of Baden Wurttemberg
 becomes feasible:
 
 ``` r
+
 options(ffm_query_language = "xml")
 
 bkg_wfs(

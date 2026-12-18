@@ -156,7 +156,17 @@ Other points of interest:
 ``` r
 # Get all airports in NRW
 airports <- bkg_airports(ars %LIKE% "05%")
+#> Error in httr2::req_perform(req): Failed to perform HTTP request.
+#> Caused by error in `curl::curl_fetch_memory()`:
+#> ! Timeout was reached [sgx.geodatenzentrum.de]:
+#> Connection timed out after 10002 milliseconds
 nrw <- bkg_admin(level = "lan", sn_l == "05")
+#> Error in httr2::req_perform(req): Failed to perform HTTP request.
+#> Caused by error in `curl::curl_fetch_memory()`:
+#> ! Timeout was reached [sgx.geodatenzentrum.de]:
+#> Connection timed out after 10002 milliseconds
 plot(nrw$geometry)
+#> Error: object 'nrw' not found
 plot(airports$geometry, add = TRUE, pch = 16)
+#> Error: object 'airports' not found
 ```

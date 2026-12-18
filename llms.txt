@@ -21,10 +21,10 @@ The following examples were created using
 [ffm](https://github.com/jslth/ffm/). You can see their code in the
 `examples/` directory.
 
-|                                         |                                         |
-|-----------------------------------------|-----------------------------------------|
+|  |  |
+|----|----|
 | ![](reference/figures/munic_access.png) | ![](reference/figures/hesse_relief.png) |
-| ![](reference/figures/foehr_clc.png)    | ![](reference/figures/dus_network.png)  |
+| ![](reference/figures/foehr_clc.png) | ![](reference/figures/dus_network.png) |
 
 ## Installation
 
@@ -32,6 +32,7 @@ You can install the development version of ffm from
 [GitHub](https://github.com/) with:
 
 ``` r
+
 # install.packages("pak")
 pak::pak("jslth/ffm")
 ```
@@ -41,6 +42,7 @@ pak::pak("jslth/ffm")
 Retrieving data is pretty straightforward:
 
 ``` r
+
 library(ffm)
 districts <- bkg_admin(level = "krs", scale = "5000")
 ```
@@ -48,6 +50,7 @@ districts <- bkg_admin(level = "krs", scale = "5000")
 Code for the plot
 
 ``` r
+
 library(ggplot2)
 
 ggplot(districts) +
@@ -61,6 +64,7 @@ The package makes it easy to go deeper than just getting the data. In
 many functions, you can use spatial filters.
 
 ``` r
+
 districts <- bkg_admin(
   level = "krs",
   scale = "5000",
@@ -77,6 +81,7 @@ districts$label <- ifelse(
 Code for the plot
 
 ``` r
+
 library(ggrepel)
 
 ggplot(districts) +
@@ -94,6 +99,7 @@ ggplot(districts) +
 Attribute filters are supported using an R-like syntax.
 
 ``` r
+
 munics <- bkg_admin(
   level = "gem",
   key_date = "1231",
@@ -104,6 +110,7 @@ munics <- bkg_admin(
 Code for the plot
 
 ``` r
+
 munics$popdens <- munics$ewz / munics$kfl
 munics$popdens[munics$popdens == 0] <- NA
 ggplot(munics) +
@@ -117,40 +124,40 @@ ggplot(munics) +
 
 # Supported products
 
-| Function              | Description                                                                                                                                                  | BKG products                                                                                                      |
-|:----------------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------|:------------------------------------------------------------------------------------------------------------------|
-| `bkg_admin`           | Administrative boundaries at different spatial scales; includes country, state, government region, district, administrative associations, and municipalities | [`vg250`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/vg250.pdf) and related products         |
-| `bkg_admin_hierarchy` | Administrative boundaries containing details on their relationship to administrative areas of higher levels in the territorial hierarchy                     | [`vz250`](https://sg.geodatenzentrum.de/web_public/gdz/dokumentation/deu/vz250.pdf)                               |
-| `bkg_admin_highres`   | Administrative boundaries at a significantly lower resolution that provided by [`bkg_admin()`](https://jslth.github.io/ffm/reference/bkg_admin.md)           | [`vg25`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/vg25.pdf)                                |
-| `bkg_ags`             | Geographical names associated with official keys (AGS and ARS)                                                                                               | [`wfs_gnde`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/wfs-gnde.pdf)                        |
-| `bkg_airports`        | International, regional, and special airports in Germany                                                                                                     | [`wfs_poi_open`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/poi-open.pdf)                    |
-| `bkg_amr`             | Labor market regions (Arbeitsmarktregionen)                                                                                                                  | [`ge250`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/ge250.pdf) and related products         |
-| `bkg_area_codes`      | Area code regions (Vorwahlgebiete)                                                                                                                           | [`wfs_gnde`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/wfs-gnde.pdf)                        |
-| `bkg_ars`             | Geographical names associated with official keys (AGS and ARS)                                                                                               | [`wfs_gnde`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/wfs-gnde.pdf)                        |
-| `bkg_authorities`     | Regions of administrative responsibility for several agencies (Behördenzuständigkeitsbereiche)                                                               | [`wfs_bzb_open`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/bzb-open.pdf)                    |
-| `bkg_bkr`             | Lignite extraction regions (Braunkohlereviere)                                                                                                               | [`ge250`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/ge250.pdf) and related products         |
-| `bkg_clc`             | Land cover areas based on the Corine Land Cover (CLC) nomenclature                                                                                           | [`wfs_clc5`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/clc5_2018.pdf)                       |
-| `bkg_crossings`       | International border crossings                                                                                                                               | [`wfs_poi_open`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/poi-open.pdf)                    |
-| `bkg_dem`             | Elevation raster from the digital elevation model (DEM)                                                                                                      | [`dgm200`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/dgm200.pdf)                            |
-| `bkg_dlm`             | Topographical objects of a landscape from the Digital Landscape Model (DLM)                                                                                  | [`dlm250`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/dlm250.pdf) and related products       |
-| `bkg_endonyms`        | Geographic names as endonyms                                                                                                                                 | [`wfs_gnde`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/wfs-gnde.pdf)                        |
-| `bkg_geonames`        | Geographic name metadata based on National Name Identifiers (NNID)                                                                                           | [`wfs_gnde`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/wfs-gnde.pdf)                        |
-| `bkg_ggr`             | City regions (Großstadtregionen)                                                                                                                             | [`ge250`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/ge250.pdf) and related products         |
-| `bkg_grid_full`       | INSPIRE-compliant grid geometries (GeoGitter)                                                                                                                | [`GeoGitter`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/geogitter.pdf)                      |
-| `bkg_heliports`       | Heliports                                                                                                                                                    | [`wfs_poi_open`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/poi-open.pdf)                    |
-| `bkg_kfz`             | Vehicle registration plate regions (KFZ-Kennzeichen)                                                                                                         | [`kfz250`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/kfz250.pdf)                            |
-| `bkg_kilometrage`     | Kilometrages of German federal motorways                                                                                                                     | [`wfs_poi_open`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/poi-open.pdf)                    |
-| `bkg_kmr`             | Metropolitan regions (Metropolregionen)                                                                                                                      | [`ge250`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/ge250.pdf) and related products         |
-| `bkg_krg`             | District regions (Kreisregionen)                                                                                                                             | [`ge250`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/ge250.pdf) and related products         |
-| `bkg_mbe`             | BBSR Mittelbereiche                                                                                                                                          | [`ge250`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/ge250.pdf) and related products         |
-| `bkg_mkro`            | Conurbations (Verdichtungsräume)                                                                                                                             | [`ge250`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/ge250.pdf) and related products         |
-| `bkg_nuts`            | NUTS regions of scale 1 to 3 from the EU territorial division                                                                                                | [`bkg_nuts250`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/nuts250.pdf) and related products |
-| `bkg_quasigeoid`      | German Combined Quasigeoid, the official height reference surface of the German land survey                                                                  | [`quasigeoid`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/quasigeoid.pdf)                    |
-| `bkg_rg`              | Travel areas (Reisegebiete)                                                                                                                                  | [`ge250`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/ge250.pdf) and related products         |
-| `bkg_ror`             | Spatial planning regions (Raumordnungsregionen)                                                                                                              | [`ge250`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/ge250.pdf) and related products         |
-| `bkg_seaports`        | Seaports to the North and Baltic Sea                                                                                                                         | [`wfs_poi_open`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/poi-open.pdf)                    |
-| `bkg_stations`        | Public transport stations and stops                                                                                                                          | [`wfs_poi_open`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/poi-open.pdf)                    |
-| `bkg_trauma_centers`  | Trauma centers                                                                                                                                               | [`wfs_poi_open`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/poi-open.pdf)                    |
+| Function | Description | BKG products |
+|:---|:---|:---|
+| `bkg_admin` | Administrative boundaries at different spatial scales; includes country, state, government region, district, administrative associations, and municipalities | [`vg250`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/vg250.pdf) and related products |
+| `bkg_admin_hierarchy` | Administrative boundaries containing details on their relationship to administrative areas of higher levels in the territorial hierarchy | [`vz250`](https://sg.geodatenzentrum.de/web_public/gdz/dokumentation/deu/vz250.pdf) |
+| `bkg_admin_highres` | Administrative boundaries at a significantly lower resolution that provided by [`bkg_admin()`](https://jslth.github.io/ffm/reference/bkg_admin.md) | [`vg25`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/vg25.pdf) |
+| `bkg_ags` | Geographical names associated with official keys (AGS and ARS) | [`wfs_gnde`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/wfs-gnde.pdf) |
+| `bkg_airports` | International, regional, and special airports in Germany | [`wfs_poi_open`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/poi-open.pdf) |
+| `bkg_amr` | Labor market regions (Arbeitsmarktregionen) | [`ge250`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/ge250.pdf) and related products |
+| `bkg_area_codes` | Area code regions (Vorwahlgebiete) | [`wfs_gnde`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/wfs-gnde.pdf) |
+| `bkg_ars` | Geographical names associated with official keys (AGS and ARS) | [`wfs_gnde`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/wfs-gnde.pdf) |
+| `bkg_authorities` | Regions of administrative responsibility for several agencies (Behördenzuständigkeitsbereiche) | [`wfs_bzb_open`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/bzb-open.pdf) |
+| `bkg_bkr` | Lignite extraction regions (Braunkohlereviere) | [`ge250`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/ge250.pdf) and related products |
+| `bkg_clc` | Land cover areas based on the Corine Land Cover (CLC) nomenclature | [`wfs_clc5`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/clc5_2018.pdf) |
+| `bkg_crossings` | International border crossings | [`wfs_poi_open`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/poi-open.pdf) |
+| `bkg_dem` | Elevation raster from the digital elevation model (DEM) | [`dgm200`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/dgm200.pdf) |
+| `bkg_dlm` | Topographical objects of a landscape from the Digital Landscape Model (DLM) | [`dlm250`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/dlm250.pdf) and related products |
+| `bkg_endonyms` | Geographic names as endonyms | [`wfs_gnde`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/wfs-gnde.pdf) |
+| `bkg_geonames` | Geographic name metadata based on National Name Identifiers (NNID) | [`wfs_gnde`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/wfs-gnde.pdf) |
+| `bkg_ggr` | City regions (Großstadtregionen) | [`ge250`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/ge250.pdf) and related products |
+| `bkg_grid_full` | INSPIRE-compliant grid geometries (GeoGitter) | [`GeoGitter`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/geogitter.pdf) |
+| `bkg_heliports` | Heliports | [`wfs_poi_open`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/poi-open.pdf) |
+| `bkg_kfz` | Vehicle registration plate regions (KFZ-Kennzeichen) | [`kfz250`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/kfz250.pdf) |
+| `bkg_kilometrage` | Kilometrages of German federal motorways | [`wfs_poi_open`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/poi-open.pdf) |
+| `bkg_kmr` | Metropolitan regions (Metropolregionen) | [`ge250`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/ge250.pdf) and related products |
+| `bkg_krg` | District regions (Kreisregionen) | [`ge250`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/ge250.pdf) and related products |
+| `bkg_mbe` | BBSR Mittelbereiche | [`ge250`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/ge250.pdf) and related products |
+| `bkg_mkro` | Conurbations (Verdichtungsräume) | [`ge250`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/ge250.pdf) and related products |
+| `bkg_nuts` | NUTS regions of scale 1 to 3 from the EU territorial division | [`bkg_nuts250`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/nuts250.pdf) and related products |
+| `bkg_quasigeoid` | German Combined Quasigeoid, the official height reference surface of the German land survey | [`quasigeoid`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/quasigeoid.pdf) |
+| `bkg_rg` | Travel areas (Reisegebiete) | [`ge250`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/ge250.pdf) and related products |
+| `bkg_ror` | Spatial planning regions (Raumordnungsregionen) | [`ge250`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/ge250.pdf) and related products |
+| `bkg_seaports` | Seaports to the North and Baltic Sea | [`wfs_poi_open`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/poi-open.pdf) |
+| `bkg_stations` | Public transport stations and stops | [`wfs_poi_open`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/poi-open.pdf) |
+| `bkg_trauma_centers` | Trauma centers | [`wfs_poi_open`](https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/poi-open.pdf) |
 
 # Related packages
 

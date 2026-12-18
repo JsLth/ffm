@@ -92,17 +92,15 @@ for geographical names
 ``` r
 # Either get geographical names for identifiers
 bkg_ars(ars == "01")
-#> # A tibble: 1 × 6
-#>   ars   bundesland        regierungsbezirk kreis verwaltungsgemeinsch…¹ gemeinde
-#>   <chr> <chr>             <chr>            <chr> <chr>                  <chr>   
-#> 1 01    Schleswig-Holste… NA               NA    NA                     NA      
-#> # ℹ abbreviated name: ¹​verwaltungsgemeinschaft
+#> Error in httr2::req_perform(req, path = tempf): Failed to perform HTTP request.
+#> Caused by error in `curl::curl_fetch_disk()`:
+#> ! Timeout was reached [sgx.geodatenzentrum.de]:
+#> Connection timed out after 10002 milliseconds
 
 # ... or identifiers for geographical names
 bkg_ars(gemeinde == "Köln")
-#> # A tibble: 1 × 6
-#>   ars          bundesland regierungsbezirk kreis verwaltungsgemeinsch…¹ gemeinde
-#>   <chr>        <chr>      <chr>            <chr> <chr>                  <chr>   
-#> 1 053150000000 Nordrhein… Köln             Köln  Köln                   Köln    
-#> # ℹ abbreviated name: ¹​verwaltungsgemeinschaft
+#> Error in httr2::req_perform(req, path = tempf): Failed to perform HTTP request.
+#> Caused by error in `curl::curl_fetch_disk()`:
+#> ! Timeout was reached [sgx.geodatenzentrum.de]:
+#> Connection timed out after 10002 milliseconds
 ```
