@@ -20,7 +20,8 @@ test_that("objects do what they should", {
 # CQL ----
 test_that("cql filters works with vectors", {
   expect_equal(unclass(wfs_filter(test == "a")), "test = 'a'")
-  expect_equal(unclass(wfs_filter(test %in% "a")), "test IN 'a'")
+  expect_equal(unclass(wfs_filter(test %in% "a")), "test IN ('a')")
+  expect_equal(unclass(wfs_filter(test %in% c("a", "b"))), "test IN ('a', 'b')")
   expect_equal(unclass(wfs_filter(test > 1)), "test > 1")
   expect_equal(unclass(wfs_filter(test < 1)), "test < 1")
   expect_equal(unclass(wfs_filter(test >= 2)), "test >= 2")
@@ -28,6 +29,7 @@ test_that("cql filters works with vectors", {
   expect_equal(unclass(wfs_filter(test %LIKE% "a")), "test LIKE 'a'")
   expect_equal(unclass(wfs_filter(test %ILIKE% "a")), "test ILIKE 'a'")
   expect_error(wfs_filter(test && 1), "not supported")
+  expect_error(wfs_filter(test == c("a", "b")), "Non-scalar vectors")
 
   vec <- c("a", "b")
   expect_equal(unclass(wfs_filter(test == vec)), "test = ('a', 'b')")

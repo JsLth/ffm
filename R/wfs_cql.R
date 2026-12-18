@@ -106,8 +106,13 @@ cql_operators <- function(quo) {
 
   rhs <- paste(rhs, collapse = ", ")
 
-  if (!rhs_is_scalar) {
+  if (identical(operator, "%in%")) {
     rhs <- sprintf("(%s)", rhs)
+  } else if (!rhs_is_scalar) {
+    cli::cli_abort(c(
+      "Non-scalar vectors are not supported by operator `{operator}`.",
+      "i" = "Did you mean to use `%in%`?"
+    ))
   }
 
   operator <- do.call(switch, c(list(operator), cql_all_operators))
