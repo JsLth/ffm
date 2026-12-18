@@ -225,15 +225,47 @@ Other points of interest:
 ``` r
 # Get only military heliports
 bkg_heliports(typ == "MH")
-#> Error in httr2::req_perform(req): Failed to perform HTTP request.
-#> Caused by error in `curl::curl_fetch_memory()`:
-#> ! Timeout was reached [sgx.geodatenzentrum.de]:
-#> Connection timed out after 10001 milliseconds
+#> Simple feature collection with 7 features and 19 fields
+#> Geometry type: POINT
+#> Dimension:     XY
+#> Bounding box:  xmin: 4087107 ymin: 2919793 xmax: 4544198 ymax: 3454792
+#> Projected CRS: ETRS89-extended / LAEA Europe
+#> # A tibble: 7 × 20
+#>   code  name_bkg      name_dfs airport_pk befestigun kennzeich lage  typ   typ2 
+#>   <chr> <chr>         <chr>    <chr>      <chr>      <chr>     <chr> <chr> <chr>
+#> 1 LR018 Bundeswehr (… Nieders… NA         befestigt  gekennze… LP    MH    HLRS 
+#> 2 LR019 Bundeswehr (… Holzdorf NA         befestigt  gekennze… LP    MH    HLRS 
+#> 3 LR022 Bundeswehr (… Nörveni… NA         befestigt  gekennze… LP    MH    HLRS 
+#> 4 LR023 Bundeswehr (… Warnemü… NA         befestigt  gekennze… LP    MH    HLRS 
+#> 5 LR030 Hubschrauber… Berlin-… NA         befestigt  gekennze… LP    MH    NA   
+#> 6 ETED  Kaiserslaute… Kaisers… 7789       befestigt  nicht ge… LP    MH    NA   
+#> 7 ETIY  Landstuhl Ho… LANDSTU… 7790       befestigt  gekennze… LP    MH    NA   
+#> # ℹ 11 more variables: betreiber <chr>, helikopter <chr>, status <chr>,
+#> #   quelle <chr>, ars <chr>, gemeinde <chr>, verwaltung <chr>, kreis <chr>,
+#> #   regierungs <chr>, bundesland <chr>, geometry <POINT [m]>
 
 # Get only rooftop heliports
 bkg_heliports(lage == "D")
-#> Error in httr2::req_perform(req): Failed to perform HTTP request.
-#> Caused by error in `curl::curl_fetch_memory()`:
-#> ! Timeout was reached [sgx.geodatenzentrum.de]:
-#> Connection timed out after 10002 milliseconds
+#> Simple feature collection with 204 features and 19 fields
+#> Geometry type: POINT
+#> Dimension:     XY
+#> Bounding box:  xmin: 4049323 ymin: 2708512 xmax: 4668344 ymax: 3520701
+#> Projected CRS: ETRS89-extended / LAEA Europe
+#> # A tibble: 204 × 20
+#>    code   name_bkg    name_dfs airport_pk befestigun kennzeich lage  typ   typ2 
+#>    <chr>  <chr>       <chr>    <chr>      <chr>      <chr>     <chr> <chr> <chr>
+#>  1 LR001  BG Kliniku… Berlin … NA         befestigt  gekennze… D     HH    HLRS 
+#>  2 NA     Alb Fils K… Göpping… NA         befestigt  gekennze… D     HH    NA   
+#>  3 ED1574 Universitä… Würzburg 7266       befestigt  gekennze… D     HH    NA   
+#>  4 ED1577 Helios Kli… Krefeld… 7269       befestigt  gekennze… D     HH    NA   
+#>  5 ED1582 Herz- und … BAD OEY… 7274       befestigt  gekennze… D     HH    NA   
+#>  6 ED1588 Klinikum B… Bremerh… 7281       befestigt  gekennze… D     HH    NA   
+#>  7 ED1590 Universitä… Düsseld… 7284       befestigt  gekennze… D     HH    NA   
+#>  8 ED1596 BG Unfallk… Frankfu… 7290       befestigt  gekennze… D     HH    NA   
+#>  9 ED1597 Klinikum F… Fulda K… 7291       befestigt  gekennze… D     HH    HLRS 
+#> 10 ED1598 Klinikum G… GARMISC… 7292       befestigt  gekennze… D     HH    NA   
+#> # ℹ 194 more rows
+#> # ℹ 11 more variables: betreiber <chr>, helikopter <chr>, status <chr>,
+#> #   quelle <chr>, ars <chr>, gemeinde <chr>, verwaltung <chr>, kreis <chr>,
+#> #   regierungs <chr>, bundesland <chr>, geometry <POINT [m]>
 ```

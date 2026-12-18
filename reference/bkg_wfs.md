@@ -118,10 +118,16 @@ filter constructors
 
 ``` r
 bkg_feature_types("vg5000_0101")
-#> Error in httr2::req_perform(req): Failed to perform HTTP request.
-#> Caused by error in `curl::curl_fetch_memory()`:
-#> ! Timeout was reached [sgx.geodatenzentrum.de]:
-#> Connection timed out after 10002 milliseconds
+#> # A tibble: 7 × 3
+#>   name                   title                   abstract               
+#>   <chr>                  <chr>                   <chr>                  
+#> 1 vg5000_0101:vg5000_lan Bundesland              Bundesland             
+#> 2 vg5000_0101:vg5000_gem Gemeinde                Gemeinde               
+#> 3 vg5000_0101:vg5000_li  Grenzlinien             Grenzlinien            
+#> 4 vg5000_0101:vg5000_krs Kreis                   Kreis                  
+#> 5 vg5000_0101:vg5000_rbz Regierungsbezirk        Regierungsbezirk       
+#> 6 vg5000_0101:vg5000_sta Staat                   Staat                  
+#> 7 vg5000_0101:vg5000_vwg Verwaltungsgemeinschaft Verwaltungsgemeinschaft
 
 bkg_wfs(
   "vg5000_lan",
@@ -130,10 +136,19 @@ bkg_wfs(
   properties = "gen",
   epsg = 4326
 )[-1]
-#> Error in httr2::req_perform(req): Failed to perform HTTP request.
-#> Caused by error in `curl::curl_fetch_memory()`:
-#> ! Timeout was reached [sgx.geodatenzentrum.de]:
-#> Connection timed out after 10002 milliseconds
+#> Simple feature collection with 5 features and 1 field
+#> Geometry type: MULTIPOLYGON
+#> Dimension:     XY
+#> Bounding box:  xmin: 5.866 ymin: 50.3227 xmax: 11.5977 ymax: 55.0571
+#> Geodetic CRS:  WGS 84
+#> # A tibble: 5 × 2
+#>   gen                                                                   geometry
+#>   <chr>                                                       <MULTIPOLYGON [°]>
+#> 1 Schleswig-Holstein  (((8.7131 54.6776, 8.7068 54.6716, 8.6869 54.6709, 8.6813…
+#> 2 Hamburg             (((8.4593 53.9573, 8.4326 53.9449, 8.4203 53.9473, 8.438 …
+#> 3 Niedersachsen       (((6.8655 53.5847, 6.8527 53.59, 6.8637 53.5967, 6.8753 5…
+#> 4 Bremen              (((8.5625 53.5491, 8.5233 53.592, 8.5099 53.6031, 8.5185 …
+#> 5 Nordrhein-Westfalen (((8.9697 51.5058, 8.8907 51.482, 8.921 51.4457, 8.9195 5…
 
 # Filters are created using `wfs_filter()`
 bkg_wfs(
@@ -142,8 +157,18 @@ bkg_wfs(
   properties = "gen",
   filter = wfs_filter(sn_l == 10)
 )[-1]
-#> Error in httr2::req_perform(req): Failed to perform HTTP request.
-#> Caused by error in `curl::curl_fetch_memory()`:
-#> ! Timeout was reached [sgx.geodatenzentrum.de]:
-#> Connection timed out after 10003 milliseconds
+#> Simple feature collection with 6 features and 1 field
+#> Geometry type: MULTIPOLYGON
+#> Dimension:     XY
+#> Bounding box:  xmin: 4057338 ymin: 2892729 xmax: 4132336 ymax: 2951744
+#> Projected CRS: ETRS89-extended / LAEA Europe
+#> # A tibble: 6 × 2
+#>   gen                                                                   geometry
+#>   <chr>                                                       <MULTIPOLYGON [m]>
+#> 1 Regionalverband Saarbrücken (((4090660 2904942, 4092223 2901447, 4091999 2900…
+#> 2 Merzig-Wadern               (((4078929 2926191, 4077635 2927692, 4074266 2926…
+#> 3 Neunkirchen                 (((4111255 2917867, 4109992 2917974, 4109230 2919…
+#> 4 Saarlouis                   (((4098717 2933513, 4101455 2934901, 4101490 2932…
+#> 5 Saarpfalz-Kreis             (((4122248 2915965, 4120329 2917230, 4120301 2920…
+#> 6 St. Wendel                  (((4105098 2950381, 4106357 2951744, 4108456 2950…
 ```

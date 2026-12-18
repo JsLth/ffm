@@ -55,10 +55,5 @@ library(sf)
 han <- st_sfc(st_point(c(9.738611, 52.374444)), crs = 4326)
 han <- st_buffer(st_transform(han, 3035), dist = 2000)
 dem <- bkg_dem(bbox = han)
-#> Error in httr2::req_perform(req, path = tempf): Failed to perform HTTP request.
-#> Caused by error in `curl::curl_fetch_disk()`:
-#> ! Timeout was reached [sgx.geodatenzentrum.de]:
-#> Connection timed out after 10002 milliseconds
 terra::plot(dem)
-#> Error in h(simpleError(msg, call)): error in evaluating the argument 'x' in selecting a method for function 'plot': object 'dem' not found
 ```

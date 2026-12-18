@@ -73,10 +73,5 @@ record](https://mis.bkg.bund.de/trefferanzeige?docuuid=983fac52-b7de-4f43-a6f5-9
 ``` r
 library(terra)
 qgeoid <- bkg_quasigeoid(region = "no")
-#> Error in httr2::req_perform(req, path = path): Failed to perform HTTP request.
-#> Caused by error in `curl::curl_fetch_disk()`:
-#> ! Timeout was reached [daten.gdz.bkg.bund.de]:
-#> Connection timed out after 120001 milliseconds
 terra::plot(qgeoid)
-#> Error in h(simpleError(msg, call)): error in evaluating the argument 'x' in selecting a method for function 'plot': object 'qgeoid' not found
 ```

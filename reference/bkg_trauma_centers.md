@@ -169,17 +169,58 @@ Other points of interest:
 ``` r
 # Get only trauma centers specializing on orthopedics
 bkg_trauma_centers(abteilung %LIKE% "%orthopäd%")
-#> Error in httr2::req_perform(req): Failed to perform HTTP request.
-#> Caused by error in `curl::curl_fetch_memory()`:
-#> ! Timeout was reached [sgx.geodatenzentrum.de]:
-#> Connection timed out after 10002 milliseconds
+#> Simple feature collection with 18 features and 16 fields
+#> Geometry type: POINT
+#> Dimension:     XY
+#> Bounding box:  xmin: 4062805 ymin: 2708345 xmax: 4488060 ymax: 3396631
+#> Projected CRS: ETRS89-extended / LAEA Europe
+#> # A tibble: 18 × 17
+#>    poi_id     tz_nummer name  strasse hn    plz   ort   netzwerk abteilung typ  
+#>    <chr>      <chr>     <chr> <chr>   <chr> <chr> <chr> <chr>    <chr>     <chr>
+#>  1 DEBKGPOI0… TZ-00268  Städ… Moltke… 90    76133 Karl… TraumaN… Klinik f… ÜTZ  
+#>  2 DEBKGPOI0… TZ-00862  Klin… Stadtb… 1     87629 Füss… TraumaN… Unfallch… LTZ  
+#>  3 DEBKGPOI0… TZ-00181  Klin… Auenst… 6     82467 Garm… TraumaN… Abteilun… RTZ  
+#>  4 DEBKGPOI0… TZ-00701  Kran… Simons… 55    91207 Lauf… TraumaN… Unfallch… LTZ  
+#>  5 DEBKGPOI0… TZ-00368  HELI… Steine… 5     81241 Münc… TraumaN… Klinik f… RTZ  
+#>  6 DEBKGPOI0… TZ-00417  Sana… Langer… 12    91257 Pegn… TraumaN… Unfallch… LTZ  
+#>  7 DEBKGPOI0… TZ-00456  Klin… Ansbac… 131   91541 Roth… TraumaN… Unfall- … LTZ  
+#>  8 DEBKGPOI0… TZ-00675  Askl… Tangst… 400   22417 Hamb… TraumaN… Unfall- … ÜTZ  
+#>  9 DEBKGPOI0… TZ-00271  Elis… Weinbe… 7     34117 Kass… TraumaN… Abteilun… LTZ  
+#> 10 DEBKGPOI0… TZ-00105  St. … Kranke… 13    49661 Clop… TraumaN… Fachklin… LTZ  
+#> 11 DEBKGPOI0… TZ-00555  Städ… Alter … 80    38302 Wolf… TraumaN… Klinik f… LTZ  
+#> 12 DEBKGPOI0… TZ-00644  Herm… Tenhol… 43    41812 Erke… TraumaN… Klinik f… RTZ  
+#> 13 DEBKGPOI0… TZ-00689  Hosp… Von-Br… 1     47906 Kemp… TraumaN… Chirurgi… LTZ  
+#> 14 DEBKGPOI0… TZ-00693  Cell… Schill… 23    50968 Köln  TraumaN… Abteilun… RTZ  
+#> 15 DEBKGPOI0… TZ-00377  Ludg… Düesbe… 124   48153 Müns… TraumaN… Klinik f… RTZ  
+#> 16 DEBKGPOI0… TZ-00378  Herz… Westfa… 109   48165 Müns… TraumaN… Klinik f… RTZ  
+#> 17 DEBKGPOI0… TZ-00433  Stif… Mühlen… 27    45659 Reck… TraumaN… Klinik f… RTZ  
+#> 18 DEBKGPOI0… TZ-00783  Plei… Ronneb… 106   08412 Werd… TraumaN… Abteilun… LTZ  
+#> # ℹ 7 more variables: ars <chr>, gemeinde <chr>, verwaltung <chr>, kreis <chr>,
+#> #   regierungs <chr>, bundesland <chr>, geometry <POINT [m]>
 
 # Get only local trauma centers
 bkg_trauma_centers(typ == "LTZ")
-#> Error in httr2::req_perform(req): Failed to perform HTTP request.
-#> Caused by error in `curl::curl_fetch_memory()`:
-#> ! Timeout was reached [sgx.geodatenzentrum.de]:
-#> Connection timed out after 10002 milliseconds
+#> Simple feature collection with 268 features and 16 fields
+#> Geometry type: POINT
+#> Dimension:     XY
+#> Bounding box:  xmin: 4044367 ymin: 2717254 xmax: 4659794 ymax: 3486644
+#> Projected CRS: ETRS89-extended / LAEA Europe
+#> # A tibble: 268 × 17
+#>    poi_id     tz_nummer name  strasse hn    plz   ort   netzwerk abteilung typ  
+#>    <chr>      <chr>     <chr> <chr>   <chr> <chr> <chr> <chr>    <chr>     <chr>
+#>  1 DEBKGPOI0… TZ-00039  Zoll… Tübing… 30    72336 Bali… TraumaN… Klinik f… LTZ  
+#>  2 DEBKGPOI0… TZ-00619  Krei… Eduard… 6     75365 Calw  TraumaN… Klinik f… LTZ  
+#>  3 DEBKGPOI0… TZ-00621  Land… Garten… 21    74564 Crai… TraumaN… Orthopäd… LTZ  
+#>  4 DEBKGPOI0… TZ-00708  Kran… Rutesh… 50    71229 Leon… TraumaN… Klinik f… LTZ  
+#>  5 DEBKGPOI0… TZ-00358  RKH … Herman… 34    75417 Mühl… TraumaN… Sektion … LTZ  
+#>  6 DEBKGPOI0… TZ-00382  Klin… Röntge… 20    72202 Nago… TraumaN… Klinik f… LTZ  
+#>  7 DEBKGPOI0… TZ-00733  medi… Hedelf… 166   73760 Ostf… TraumaN… Klinik f… LTZ  
+#>  8 DEBKGPOI0… TZ-00747  HELI… Kranke… 30    78628 Rott… TraumaN… Unfallch… LTZ  
+#>  9 DEBKGPOI0… TZ-00762  GRN-… Alte W… 2     74889 Sins… TraumaN… Orthopäd… LTZ  
+#> 10 DEBKGPOI0… TZ-00503  Karl… Hackst… 61    70190 Stut… TraumaN… Klinik f… LTZ  
+#> # ℹ 258 more rows
+#> # ℹ 7 more variables: ars <chr>, gemeinde <chr>, verwaltung <chr>, kreis <chr>,
+#> #   regierungs <chr>, bundesland <chr>, geometry <POINT [m]>
 
 if (requireNamespace("ggplot2")) {
   library(ggplot2)
@@ -202,8 +243,4 @@ if (requireNamespace("ggplot2")) {
   ) +
   theme_void()
 }
-#> Error in httr2::req_perform(req): Failed to perform HTTP request.
-#> Caused by error in `curl::curl_fetch_memory()`:
-#> ! Timeout was reached [sgx.geodatenzentrum.de]:
-#> Connection timed out after 10003 milliseconds
 ```

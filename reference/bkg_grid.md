@@ -137,10 +137,6 @@ grid <- bkg_grid_fast(year = "2019", resolution = "100km")
 
 # Return a fully detailed version instead
 grid_full <- bkg_grid_full(resolution = "5km")
-#> Error in httr2::req_perform(req, path = path): Failed to perform HTTP request.
-#> Caused by error in `curl::curl_fetch_disk()`:
-#> ! Timeout was reached [daten.gdz.bkg.bund.de]:
-#> Failed to connect to daten.gdz.bkg.bund.de port 443 after 138770 ms: Could not connect to server
 
 plot(grid)
 
@@ -151,5 +147,4 @@ if (requireNamespace("terra")) {
   raster <- rast(vect(grid_full["p_wasser"]), type = "xyz")
   plot(raster, main = "Share of water area")
 }
-#> Error in h(simpleError(msg, call)): error in evaluating the argument 'x' in selecting a method for function 'rast': error in evaluating the argument 'x' in selecting a method for function 'vect': object 'grid_full' not found
 ```

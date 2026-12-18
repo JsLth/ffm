@@ -166,17 +166,7 @@ Other points of interest:
 ``` r
 # Get only seaports that co-function as inland ports
 ports <- bkg_seaports(typ == "See- und Binnenhafen")
-#> Error in httr2::req_perform(req): Failed to perform HTTP request.
-#> Caused by error in `curl::curl_fetch_memory()`:
-#> ! Timeout was reached [sgx.geodatenzentrum.de]:
-#> Connection timed out after 10002 milliseconds
 germany <- bkg_admin(level = "sta", scale = "5000", gf == 9)
-#> Error in httr2::req_perform(req): Failed to perform HTTP request.
-#> Caused by error in `curl::curl_fetch_memory()`:
-#> ! Timeout was reached [sgx.geodatenzentrum.de]:
-#> Connection timed out after 10002 milliseconds
 plot(germany$geometry)
-#> Error in h(simpleError(msg, call)): error in evaluating the argument 'x' in selecting a method for function 'plot': object 'germany' not found
 plot(ports$geometry, add = TRUE)
-#> Error in h(simpleError(msg, call)): error in evaluating the argument 'x' in selecting a method for function 'plot': object 'ports' not found
 ```

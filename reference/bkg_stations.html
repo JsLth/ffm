@@ -186,31 +186,99 @@ or <code>options(ffm_query_language = "CQL")</code>.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Get all long-distance train stations</span></span></span>
 <span class="r-in"><span><span class="fu">bkg_stations</span><span class="op">(</span><span class="va">verkehrsm</span> <span class="op">%LIKE%</span> <span class="st">"%Fernzug%"</span>, <span class="va">art</span> <span class="op">==</span> <span class="st">"Station"</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in httr2::req_perform(req):</span> Failed to perform HTTP request.</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Caused by error in `curl::curl_fetch_memory()`:</span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">!</span> Timeout was reached [sgx.geodatenzentrum.de]:</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> Connection timed out after 10002 milliseconds</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Simple feature collection with 300 features and 13 fields</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Geometry type: POINT</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Dimension:     XY</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Bounding box:  xmin: 4041946 ymin: 2699754 xmax: 4632810 ymax: 3534747</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Projected CRS: ETRS89-extended / LAEA Europe</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 300 × 14</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    stop_id     name  parent_st verkehrsm art   tag_f_awo tag_f_wo ars   gemeinde</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> de:08136:1… Aale… <span style="color: #BB0000;">NA</span>        Fernzug,… Stat…       166      152 0813… Aalen   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> de:08211:1… Bade… <span style="color: #BB0000;">NA</span>        Bus, Fer… Stat…      <span style="text-decoration: underline;">1</span>067      921 0821… Baden-B…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> de:08115:7… Böbl… <span style="color: #BB0000;">NA</span>        Bus, Fer… Stat…      <span style="text-decoration: underline;">1</span>420     <span style="text-decoration: underline;">1</span>216 0811… Böbling…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> de:08115:4… Bond… <span style="color: #BB0000;">NA</span>        Bus, Fer… Stat…       257      216 0811… Bondorf </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> de:08215:1… Bruc… <span style="color: #BB0000;">NA</span>        Bus, Fer… Stat…       808      717 0821… Bruchsal</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> de:08127:2… Crai… <span style="color: #BB0000;">NA</span>        Fernzug,… Stat…       132      115 0812… Crailsh…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> de:08136:2… Ellw… <span style="color: #BB0000;">NA</span>        Fernzug,… Stat…        62       57 0813… Ellwang…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> de:08335:6… Enge… <span style="color: #BB0000;">NA</span>        Bus, Fer… Stat…       265      231 0833… Engen   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> de:08237:7… Euti… <span style="color: #BB0000;">NA</span>        Bus, Fer… Stat…       159      129 0823… Eutinge…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> de:08311:6… Frei… <span style="color: #BB0000;">NA</span>        Bus, Fer… Stat…      <span style="text-decoration: underline;">1</span>831     <span style="text-decoration: underline;">1</span>570 0831… Freibur…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 290 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 5 more variables: verwaltung &lt;chr&gt;, kreis &lt;chr&gt;, regierungs &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   bundesland &lt;chr&gt;, geometry &lt;POINT [m]&gt;</span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Get all platforms of long-distance train stations</span></span></span>
 <span class="r-in"><span><span class="fu">bkg_stations</span><span class="op">(</span><span class="va">verkehrsm</span> <span class="op">%LIKE%</span> <span class="st">"%Fernzug%"</span>, <span class="va">art</span> <span class="op">==</span> <span class="st">"Haltestelle"</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in httr2::req_perform(req):</span> Failed to perform HTTP request.</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Caused by error in `curl::curl_fetch_memory()`:</span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">!</span> Timeout was reached [sgx.geodatenzentrum.de]:</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> Connection timed out after 10002 milliseconds</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Simple feature collection with 856 features and 13 fields</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Geometry type: POINT</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Dimension:     XY</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Bounding box:  xmin: 4041946 ymin: 2699725 xmax: 4632810 ymax: 3534754</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Projected CRS: ETRS89-extended / LAEA Europe</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 856 × 14</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    stop_id     name  parent_st verkehrsm art   tag_f_awo tag_f_wo ars   gemeinde</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> de:08136:1… Aale… de:08136… Fernzug,… Halt…        48       45 0813… Aalen   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> ::stop0115… Aale… de:08136… Fernzug,… Halt…        <span style="color: #BB0000;">NA</span>       <span style="color: #BB0000;">NA</span> 0813… Aalen   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> de:08136:1… Aale… de:08136… Fernzug,… Halt…        37       34 0813… Aalen   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> de:08211:1… Bade… de:08211… Fernzug,… Halt…        17       14 0821… Baden-B…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> de:08211:1… Bade… de:08211… Fernzug,… Halt…        14       13 0821… Baden-B…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> ::stop0114… Bade… de:08211… Fernzug   Halt…         1        1 0821… Baden-B…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> ::stop0119… Böbl… de:08115… Fernzug,… Halt…        <span style="color: #BB0000;">NA</span>       <span style="color: #BB0000;">NA</span> 0811… Böbling…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> de:08115:7… Böbl… de:08115… Fernzug,… Halt…        78       68 0811… Böbling…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> de:08115:7… Böbl… de:08115… Fernzug,… Halt…       154      141 0811… Böbling…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> de:08115:4… Bond… de:08115… Fernzug,… Halt…        57       49 0811… Bondorf </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 846 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 5 more variables: verwaltung &lt;chr&gt;, kreis &lt;chr&gt;, regierungs &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   bundesland &lt;chr&gt;, geometry &lt;POINT [m]&gt;</span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Get all stops with high traffic</span></span></span>
 <span class="r-in"><span><span class="fu">bkg_stations</span><span class="op">(</span><span class="va">tag_f_awo</span> <span class="op">&gt;</span> <span class="fl">1000</span>, <span class="va">art</span> <span class="op">==</span> <span class="st">"Station"</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in httr2::req_perform(req):</span> Failed to perform HTTP request.</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Caused by error in `curl::curl_fetch_memory()`:</span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">!</span> Timeout was reached [sgx.geodatenzentrum.de]:</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> Connection timed out after 10001 milliseconds</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Simple feature collection with 982 features and 13 fields</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Geometry type: POINT</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Dimension:     XY</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Bounding box:  xmin: 4042093 ymin: 2726745 xmax: 4630711 ymax: 3520146</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Projected CRS: ETRS89-extended / LAEA Europe</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 982 × 14</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    stop_id     name  parent_st verkehrsm art   tag_f_awo tag_f_wo ars   gemeinde</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> de:08136:1… Aale… <span style="color: #BB0000;">NA</span>        Bus       Stat…      <span style="text-decoration: underline;">1</span>547     <span style="text-decoration: underline;">1</span>245 0813… Aalen   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> de:08211:1… Bade… <span style="color: #BB0000;">NA</span>        Bus, Fer… Stat…      <span style="text-decoration: underline;">1</span>067      921 0821… Baden-B…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> de:08426:6… Bibe… <span style="color: #BB0000;">NA</span>        Bus, Hoc… Stat…      <span style="text-decoration: underline;">1</span>109      928 0842… Biberac…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> de:08118:1… Biet… <span style="color: #BB0000;">NA</span>        Bus, Reg… Stat…      <span style="text-decoration: underline;">1</span>102      923 0811… Bietigh…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> de:08115:7… Böbl… <span style="color: #BB0000;">NA</span>        Bus, Fer… Stat…      <span style="text-decoration: underline;">1</span>420     <span style="text-decoration: underline;">1</span>216 0811… Böbling…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> de:08116:4… Essl… <span style="color: #BB0000;">NA</span>        Bus       Stat…      <span style="text-decoration: underline;">1</span>064      920 0811… Essling…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> de:08116:2… Essl… <span style="color: #BB0000;">NA</span>        Bus       Stat…      <span style="text-decoration: underline;">1</span>589     <span style="text-decoration: underline;">1</span>362 0811… Essling…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> de:08116:4… Essl… <span style="color: #BB0000;">NA</span>        Bus       Stat…      <span style="text-decoration: underline;">1</span>232     <span style="text-decoration: underline;">1</span>072 0811… Essling…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> de:08116:7… Essl… <span style="color: #BB0000;">NA</span>        Bus       Stat…      <span style="text-decoration: underline;">1</span>592     <span style="text-decoration: underline;">1</span>381 0811… Essling…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> de:08311:6… Frei… <span style="color: #BB0000;">NA</span>        Bus, Fer… Stat…      <span style="text-decoration: underline;">1</span>831     <span style="text-decoration: underline;">1</span>570 0831… Freibur…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 972 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 5 more variables: verwaltung &lt;chr&gt;, kreis &lt;chr&gt;, regierungs &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   bundesland &lt;chr&gt;, geometry &lt;POINT [m]&gt;</span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Get all bus stops with low traffic</span></span></span>
 <span class="r-in"><span><span class="fu">bkg_stations</span><span class="op">(</span><span class="va">tag_f_awo</span> <span class="op">&lt;</span> <span class="fl">1</span>, <span class="va">verkehrsm</span> <span class="op">%LIKE%</span> <span class="st">"%Bus%"</span>, <span class="va">art</span> <span class="op">==</span> <span class="st">"Station"</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in httr2::req_perform(req):</span> Failed to perform HTTP request.</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Caused by error in `curl::curl_fetch_memory()`:</span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">!</span> Timeout was reached [sgx.geodatenzentrum.de]:</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> Connection timed out after 10003 milliseconds</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Simple feature collection with 196 features and 13 fields</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Geometry type: POINT</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Dimension:     XY</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Bounding box:  xmin: 4056957 ymin: 2740164 xmax: 4624733 ymax: 3451674</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Projected CRS: ETRS89-extended / LAEA Europe</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 196 × 14</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    stop_id     name  parent_st verkehrsm art   tag_f_awo tag_f_wo ars   gemeinde</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> de:08417:3… Onst… <span style="color: #BB0000;">NA</span>        Bus       Stat…         0        1 0841… Albstadt</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> de:08426:6… Kürn… <span style="color: #BB0000;">NA</span>        Bus       Stat…         0        1 0842… Bad Sch…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> de:08317:1… Bibe… <span style="color: #BB0000;">NA</span>        Bus       Stat…         0        2 0831… Biberach</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> de:08118:7… Biet… <span style="color: #BB0000;">NA</span>        Bus       Stat…         0        1 0811… Bietigh…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> de:08425:2… Blau… <span style="color: #BB0000;">NA</span>        Bus       Stat…         0        1 0842… Blaubeu…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> de:08425:2… Blau… <span style="color: #BB0000;">NA</span>        Bus       Stat…         0        1 0842… Blaubeu…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> de:08317:1… Eber… <span style="color: #BB0000;">NA</span>        Bus       Stat…         0        2 0831… Durbach </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> de:08118:3… Erdm… <span style="color: #BB0000;">NA</span>        Bus       Stat…         0        1 0811… Erdmann…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> de:08116:4… Sank… <span style="color: #BB0000;">NA</span>        Bus       Stat…         0        2 0811… Essling…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> de:08116:2… Siel… <span style="color: #BB0000;">NA</span>        Bus       Stat…         0        1 0811… Filders…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 186 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 5 more variables: verwaltung &lt;chr&gt;, kreis &lt;chr&gt;, regierungs &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   bundesland &lt;chr&gt;, geometry &lt;POINT [m]&gt;</span></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

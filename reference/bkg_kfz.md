@@ -161,13 +161,8 @@ Other non-administrative regions:
 library(ggplot2)
 
 kfz <- bkg_kfz(ars %LIKE% "053%")
-#> Error in httr2::req_perform(req): Failed to perform HTTP request.
-#> Caused by error in `curl::curl_fetch_memory()`:
-#> ! Timeout was reached [sgx.geodatenzentrum.de]:
-#> Connection timed out after 10002 milliseconds
 ggplot(kfz) +
   geom_sf(fill = NA) +
   geom_sf_text(aes(label = kfz)) +
   theme_void()
-#> Error: object 'kfz' not found
 ```

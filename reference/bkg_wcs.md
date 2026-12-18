@@ -90,8 +90,11 @@ bkg_wcs(
   subset = "E(548282,552280)",
   subset = "N(5800943,5804942)"
 )
-#> Error in httr2::req_perform(req, path = tempf): Failed to perform HTTP request.
-#> Caused by error in `curl::curl_fetch_disk()`:
-#> ! Timeout was reached [sgx.geodatenzentrum.de]:
-#> Connection timed out after 10002 milliseconds
+#> class       : SpatRaster
+#> size        : 20, 20, 1  (nrow, ncol, nlyr)
+#> resolution  : 200, 200  (x, y)
+#> extent      : 548300, 552300, 5800900, 5804900  (xmin, xmax, ymin, ymax)
+#> coord. ref. : ETRS89 / UTM zone 32N (EPSG:25832)
+#> source      : file1f446ee66a4
+#> name        : file1f446ee66a4
 ```

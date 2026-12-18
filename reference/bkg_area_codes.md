@@ -127,10 +127,5 @@ Other non-administrative regions:
 
 ``` r
 vorwahlen <- bkg_area_codes(vorwahl %LIKE% "0215%")
-#> Error in httr2::req_perform(req, path = tempf): Failed to perform HTTP request.
-#> Caused by error in `curl::curl_fetch_disk()`:
-#> ! Timeout was reached [sgx.geodatenzentrum.de]:
-#> Connection timed out after 10002 milliseconds
 plot(vorwahlen$geometry)
-#> Error: object 'vorwahlen' not found
 ```
