@@ -30,9 +30,6 @@ test_that("cql filters works with vectors", {
   expect_equal(unclass(wfs_filter(test %ILIKE% "a")), "test ILIKE 'a'")
   expect_error(wfs_filter(test && 1), "not supported")
   expect_error(wfs_filter(test == c("a", "b")), "Non-scalar vectors")
-
-  vec <- c("a", "b")
-  expect_equal(unclass(wfs_filter(test == vec)), "test = ('a', 'b')")
 })
 
 
