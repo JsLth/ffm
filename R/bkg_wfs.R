@@ -246,15 +246,22 @@ bkg_wfs_get_query <- function(req,
 
 # necessary because some endpoints return HTTP200 although an error occured
 is_wfs_error <- function(resp) {
-  grepl("ExceptionReport", httr2::resp_body_string(resp)) ||
+  grepl("ExceptionReport", httr2::resp_body_string(resp), ignore.case = TRUE) ||
     !identical(httr2::resp_status(resp), 200L)
 }
 
 
 get_resp_error_details <- function(resp) {
-  content <- httr2::resp_body_xml(resp)
-  parse_wfs_error(content) %||%
+  type <- httr2::resp_content_type(resp)
+
+  if (grepl("xml", type)) {
+    content <- httr2::resp_body_xml(resp)
+    parse_wfs_error(content) %||%
     parse_service_error(content)
+  } else if (grepl("html", type)) {
+    content <- httr2::resp_body_html(resp)
+    parse_html_error(content)
+  }
 }
 
 
@@ -278,6 +285,22 @@ parse_service_error <- function(xml) {
     exception <- xml2::xml_find_first(xml, "d1:ServiceException")
     code <- xml2::xml_attr(exception, "code")
     c("x" = code)
+  }
+}
+
+
+parse_html_error <- function(html) {
+  title <- xml2::xml_find_all(html, ".//title")
+  if (length(title)) {
+    title <- xml2::xml_text(title)
+
+    body <- xml2::xml_find_all(html, ".//body")
+    if (length(body)) {
+      body <- xml2::xml_text(body, trim = TRUE)
+      body <- gsub("\\s+", " ", body)
+      body <- gsub("([{}])", "\\1\\1", body)
+      paste0(title, ": ", body)
+    }
   }
 }
 

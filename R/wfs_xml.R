@@ -166,13 +166,17 @@ xml_operators <- function(quo, link = NULL) {
 
   attrs <- if (identical(operator, "%LIKE%")) {
     list(
-      wildCard = "%",
+      wildCard = "*",
       singleChar = "_",
       escapeChar = "\\"
     )
   }
 
   operator <- do.call(switch, c(list(operator), xml_all_operators))
+
+  if (!is.null(attrs)) {
+    rhs <- gsub("%", "*", rhs, fixed = TRUE)
+  }
 
   query <- lapply(rhs, function(x) {
     make_node(
