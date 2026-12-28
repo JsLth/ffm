@@ -132,6 +132,10 @@ default_query_lang <- function() {
 get_lang_from_filter <- function(filter) {
   cls <- class(filter)
   if (grepl("(cql|xml)_filter", cls)) {
-    strsplit(cls, "_")[[1]][1]
+    return(strsplit(cls, "_")[[1]][1])
+  }
+
+  if (grepl("<|>", filter)) {
+    return("xml")
   }
 }
