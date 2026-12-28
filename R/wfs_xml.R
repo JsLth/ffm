@@ -13,6 +13,7 @@ xml_filter <- function(...,
     filter <- chr_as_xml(filter)
     filter <- xml2::as_list(filter, ns = xml2::xml_ns(filter))
   }
+  filter <- drop_filter_node(filter)
 
   ops <- unbox(lapply(dots, xml_operators)) %__% NULL
   geom_filter <- xml_spatial(
@@ -30,6 +31,18 @@ xml_filter <- function(...,
 
   filter <- make_node("fes:Filter", filter_expr)
   new_filter(filter, type = "xml")
+}
+
+
+drop_filter_node <- function(x) {
+  x <- unclass(x)
+  if (length(x) == 1 && is.null(names(x)) && is.list(x[[1]])) {
+    x <- x[[1]]
+  }
+  if (identical(names(x), "fes:Filter")) {
+    x <- x[[1]]
+  }
+  x
 }
 
 

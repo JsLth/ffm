@@ -168,3 +168,10 @@ test_that("xml helpers work", {
   fl2 <- wfs_filter(test == "a")
   expect_output(print(fl2), format(fl2))
 })
+
+
+test_that("manual filters work the same as automatic filters", {
+  f1 <- wfs_filter(sn_l == "05", lang = "xml")
+  f2 <- wfs_filter(filter = wfs_filter(sn_l == "05", lang = "xml"), lang = "xml")
+  expect_identical(f1, f2)
+})
