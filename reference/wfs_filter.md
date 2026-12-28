@@ -120,9 +120,9 @@ wfs_filter(ags %LIKE% "05%", lang = "cql")
 #> ags LIKE '05%' 
 wfs_filter(ags %LIKE% "05%", lang = "xml")
 #> <fes:Filter>
-#>   <fes:PropertyIsLike wildCard="%" singleChar="_" escapeChar="\">
+#>   <fes:PropertyIsLike wildCard="*" singleChar="_" escapeChar="\">
 #>     <fes:ValueReference>ags</fes:ValueReference>
-#>     <fes:Literal>05%</fes:Literal>
+#>     <fes:Literal>05*</fes:Literal>
 #>   </fes:PropertyIsLike>
 #> </fes:Filter> 
 
@@ -133,7 +133,7 @@ wfs_filter(bbox = bbox, lang = "xml")
 #> <fes:Filter>
 #>   <fes:Intersects>
 #>     <fes:ValueReference>geom</fes:ValueReference>
-#>     <gml:Polygon srsName="urn:ogc:def:crs:EPSG::25832" gml:id="file1dda398a03e9.geom.0">
+#>     <gml:Polygon srsName="urn:ogc:def:crs:EPSG::25832" gml:id="file1cba5e551415.geom.0">
 #>       <gml:exterior>
 #>         <gml:LinearRing>
 #>           <gml:posList>5 50 7 50 7 52 5 52 5 50</gml:posList>
