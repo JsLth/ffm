@@ -110,8 +110,8 @@ that when the URL is longer than 2048 characters, they fail.
 While POST requests are much more flexible and able to accommodate long
 queries, XML is really a pain to work with and I'm not confident in my
 approach to construct XML queries. You can control whether to send GET or
-POST requests by setting \code{options(ffm_query_language = "XML")}
-or \code{options(ffm_query_language = "CQL")}.
+POST requests by setting \code{options(ffm_query_language = "xml")}
+or \code{options(ffm_query_language = "cql")}.
 }
 
 \examples{
