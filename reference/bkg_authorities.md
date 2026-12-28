@@ -126,8 +126,8 @@ that when the URL is longer than 2048 characters, they fail. While POST
 requests are much more flexible and able to accommodate long queries,
 XML is really a pain to work with and I'm not confident in my approach
 to construct XML queries. You can control whether to send GET or POST
-requests by setting `options(ffm_query_language = "XML")` or
-`options(ffm_query_language = "CQL")`.
+requests by setting `options(ffm_query_language = "xml")` or
+`options(ffm_query_language = "cql")`.
 
 ## See also
 
@@ -152,17 +152,5 @@ bkg_authorities(
   uebergeord %LIKE% "%Cottbus",
   uebergeord %LIKE% "Landgericht%"
 )
-#> Simple feature collection with 5 features and 5 fields
-#> Geometry type: MULTIPOLYGON
-#> Dimension:     XY
-#> Bounding box:  xmin: 4532108 ymin: 3145434 xmax: 4650859 ymax: 3262405
-#> Projected CRS: ETRS89-extended / LAEA Europe
-#> # A tibble: 5 × 6
-#>   id            dest_ge_nr mjbw_ge_nr uebergeord name                   geometry
-#>   <chr>         <chr>      <chr>      <chr>      <chr>        <MULTIPOLYGON [m]>
-#> 1 gerichte_amt… 121101     22010101   Landgeric… Amts… (((4578044 3151626, 4577…
-#> 2 gerichte_amt… 121102     22010102   Landgeric… Amts… (((4617632 3166521, 4617…
-#> 3 gerichte_amt… 121104     22010104   Landgeric… Amts… (((4618734 3226758, 4618…
-#> 4 gerichte_amt… 121105     22010105   Landgeric… Amts… (((4606644 3177952, 4606…
-#> 5 gerichte_amt… 121302     22010106   Landgeric… Amts… (((4569291 3224320, 4568…
+#> Error in if (grepl("<|>", filter)) {    return("xml")}: argument is of length zero
 ```

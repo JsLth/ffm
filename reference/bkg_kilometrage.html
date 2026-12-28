@@ -154,8 +154,8 @@ that when the URL is longer than 2048 characters, they fail.
 While POST requests are much more flexible and able to accommodate long
 queries, XML is really a pain to work with and I'm not confident in my
 approach to construct XML queries. You can control whether to send GET or
-POST requests by setting <code>options(ffm_query_language = "XML")</code>
-or <code>options(ffm_query_language = "CQL")</code>.</p>
+POST requests by setting <code>options(ffm_query_language = "xml")</code>
+or <code>options(ffm_query_language = "cql")</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -175,8 +175,9 @@ or <code>options(ffm_query_language = "CQL")</code>.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Get the kilometrage of the A2 motorway</span></span></span>
 <span class="r-in"><span><span class="va">a2</span> <span class="op">&lt;-</span> <span class="fu">bkg_kilometrage</span><span class="op">(</span><span class="va">bez</span> <span class="op">==</span> <span class="st">"A2"</span><span class="op">)</span></span></span>
+<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in if (grepl("&lt;|&gt;", filter)) {    return("xml")}:</span> argument is of length zero</span>
 <span class="r-in"><span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">a2</span><span class="op">[</span><span class="st">"kilometer"</span><span class="op">]</span>, pch <span class="op">=</span> <span class="fl">16</span><span class="op">)</span></span></span>
-<span class="r-plt img"><img src="bkg_kilometrage-1.png" alt="" width="700" height="433"></span>
+<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in h(simpleError(msg, call)):</span> error in evaluating the argument 'x' in selecting a method for function 'plot': object 'a2' not found</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

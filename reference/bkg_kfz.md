@@ -161,8 +161,10 @@ Other non-administrative regions:
 library(ggplot2)
 
 kfz <- bkg_kfz(ars %LIKE% "053%")
+#> Error in if (grepl("<|>", filter)) {    return("xml")}: argument is of length zero
 ggplot(kfz) +
   geom_sf(fill = NA) +
   geom_sf_text(aes(label = kfz)) +
   theme_void()
+#> Error: object 'kfz' not found
 ```

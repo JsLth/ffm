@@ -125,8 +125,8 @@ that when the URL is longer than 2048 characters, they fail. While POST
 requests are much more flexible and able to accommodate long queries,
 XML is really a pain to work with and I'm not confident in my approach
 to construct XML queries. You can control whether to send GET or POST
-requests by setting `options(ffm_query_language = "XML")` or
-`options(ffm_query_language = "CQL")`.
+requests by setting `options(ffm_query_language = "xml")` or
+`options(ffm_query_language = "cql")`.
 
 ## See also
 
@@ -152,5 +152,7 @@ Other points of interest:
 ``` r
 # Get the kilometrage of the A2 motorway
 a2 <- bkg_kilometrage(bez == "A2")
+#> Error in if (grepl("<|>", filter)) {    return("xml")}: argument is of length zero
 plot(a2["kilometer"], pch = 16)
+#> Error in h(simpleError(msg, call)): error in evaluating the argument 'x' in selecting a method for function 'plot': object 'a2' not found
 ```

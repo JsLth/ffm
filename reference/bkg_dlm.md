@@ -167,8 +167,8 @@ that when the URL is longer than 2048 characters, they fail. While POST
 requests are much more flexible and able to accommodate long queries,
 XML is really a pain to work with and I'm not confident in my approach
 to construct XML queries. You can control whether to send GET or POST
-requests by setting `options(ffm_query_language = "XML")` or
-`options(ffm_query_language = "CQL")`.
+requests by setting `options(ffm_query_language = "xml")` or
+`options(ffm_query_language = "cql")`.
 
 ## See also
 
@@ -186,81 +186,20 @@ lzg <- st_sfc(st_point(c(12.37475, 51.340333)), crs = 4326)
 lzg <- st_buffer(st_transform(lzg, 3035), dist = 10000, endCapStyle = "SQUARE")
 
 tracks <- bkg_dlm("Bahnstrecke", shape = "line", poly = lzg)
+#> Error in if (grepl("<|>", filter)) {    return("xml")}: argument is of length zero
 tracks
-#> Simple feature collection with 167 features and 19 fields
-#> Geometry type: MULTILINESTRING
-#> Dimension:     XY
-#> Bounding box:  xmin: 4473996 ymin: 3122064 xmax: 4502816 ymax: 3151592
-#> Projected CRS: ETRS89-extended / LAEA Europe
-#> # A tibble: 167 × 20
-#>    id    land  modellart objart objart_txt objid hdu_x beginn              ende 
-#>    <chr> <chr> <chr>     <chr>  <chr>      <chr> <int> <dttm>              <chr>
-#>  1 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
-#>  2 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     1 2025-12-31 08:00:00 NA   
-#>  3 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     1 2025-12-31 08:00:00 NA   
-#>  4 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     1 2025-12-31 08:00:00 NA   
-#>  5 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
-#>  6 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
-#>  7 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
-#>  8 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
-#>  9 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
-#> 10 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     1 2025-12-31 08:00:00 NA   
-#> # ℹ 157 more rows
-#> # ℹ 11 more variables: bkt <chr>, elk <chr>, gls <chr>, nam <chr>, nrb <chr>,
-#> #   spw <chr>, vkd <chr>, znm <chr>, zus <chr>, bemerkung <chr>,
-#> #   geometry <MULTILINESTRING [m]>
+#> Error: object 'tracks' not found
 
 plot(lzg)
-plot(tracks$geometry, add = TRUE)
 
+plot(tracks$geometry, add = TRUE)
+#> Error: object 'tracks' not found
 
 # Filter all tracks that are not rail cargo
 bkg_dlm("Bahnstrecke", shape = "line", poly = lzg, bkt == "1102")
-#> Simple feature collection with 30 features and 19 fields
-#> Geometry type: MULTILINESTRING
-#> Dimension:     XY
-#> Bounding box:  xmin: 4476343 ymin: 3135590 xmax: 4491708 ymax: 3147484
-#> Projected CRS: ETRS89-extended / LAEA Europe
-#> # A tibble: 30 × 20
-#>    id    land  modellart objart objart_txt objid hdu_x beginn              ende 
-#>    <chr> <chr> <chr>     <chr>  <chr>      <chr> <int> <dttm>              <chr>
-#>  1 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
-#>  2 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     1 2025-12-31 08:00:00 NA   
-#>  3 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
-#>  4 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
-#>  5 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
-#>  6 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
-#>  7 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
-#>  8 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
-#>  9 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
-#> 10 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     1 2025-12-31 08:00:00 NA   
-#> # ℹ 20 more rows
-#> # ℹ 11 more variables: bkt <chr>, elk <chr>, gls <chr>, nam <chr>, nrb <chr>,
-#> #   spw <chr>, vkd <chr>, znm <chr>, zus <chr>, bemerkung <chr>,
-#> #   geometry <MULTILINESTRING [m]>
+#> Error in if (grepl("<|>", filter)) {    return("xml")}: argument is of length zero
 
 # Directly providing the identifier is faster
 bkg_dlm("42014", shape = "line", poly = lzg)
-#> Simple feature collection with 167 features and 19 fields
-#> Geometry type: MULTILINESTRING
-#> Dimension:     XY
-#> Bounding box:  xmin: 4473996 ymin: 3122064 xmax: 4502816 ymax: 3151592
-#> Projected CRS: ETRS89-extended / LAEA Europe
-#> # A tibble: 167 × 20
-#>    id    land  modellart objart objart_txt objid hdu_x beginn              ende 
-#>    <chr> <chr> <chr>     <chr>  <chr>      <chr> <int> <dttm>              <chr>
-#>  1 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
-#>  2 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     1 2025-12-31 08:00:00 NA   
-#>  3 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     1 2025-12-31 08:00:00 NA   
-#>  4 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     1 2025-12-31 08:00:00 NA   
-#>  5 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
-#>  6 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
-#>  7 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
-#>  8 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
-#>  9 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
-#> 10 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     1 2025-12-31 08:00:00 NA   
-#> # ℹ 157 more rows
-#> # ℹ 11 more variables: bkt <chr>, elk <chr>, gls <chr>, nam <chr>, nrb <chr>,
-#> #   spw <chr>, vkd <chr>, znm <chr>, zus <chr>, bemerkung <chr>,
-#> #   geometry <MULTILINESTRING [m]>
+#> Error in if (grepl("<|>", filter)) {    return("xml")}: argument is of length zero
 ```

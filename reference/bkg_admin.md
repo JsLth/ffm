@@ -346,8 +346,8 @@ that when the URL is longer than 2048 characters, they fail. While POST
 requests are much more flexible and able to accommodate long queries,
 XML is really a pain to work with and I'm not confident in my approach
 to construct XML queries. You can control whether to send GET or POST
-requests by setting `options(ffm_query_language = "XML")` or
-`options(ffm_query_language = "CQL")`.
+requests by setting `options(ffm_query_language = "xml")` or
+`options(ffm_query_language = "cql")`.
 
 ## See also
 
@@ -378,125 +378,23 @@ Datasets:
 ``` r
 # You can use R-like operators to query the WFS
 bkg_admin(ags %LIKE% "05%") # districts in NRW
-#> Simple feature collection with 53 features and 26 fields
-#> Geometry type: MULTIPOLYGON
-#> Dimension:     XY
-#> Bounding box:  xmin: 4031313 ymin: 3029642 xmax: 4283898 ymax: 3269981
-#> Projected CRS: ETRS89-extended / LAEA Europe
-#> # A tibble: 53 × 27
-#>    objid      beginn       ade    gf   bsg lkz   ars   ags   sdv_ars gen   bez  
-#>    <chr>      <date>     <int> <int> <int> <chr> <chr> <chr> <chr>   <chr> <chr>
-#>  1 DEBKGVG20… 2025-01-03     4     4     1 NW    05111 05111 051110… Düss… Krei…
-#>  2 DEBKGVG20… 2025-01-03     4     4     1 NW    05112 05112 051120… Duis… Krei…
-#>  3 DEBKGVG20… 2025-01-03     4     4     1 NW    05113 05113 051130… Essen Krei…
-#>  4 DEBKGVG20… 2025-01-03     4     4     1 NW    05114 05114 051140… Kref… Krei…
-#>  5 DEBKGVG20… 2020-03-09     4     4     1 NW    05116 05116 051160… Mönc… Krei…
-#>  6 DEBKGVG20… 2025-01-03     4     4     1 NW    05117 05117 051170… Mülh… Krei…
-#>  7 DEBKGVG20… 2025-01-03     4     4     1 NW    05119 05119 051190… Ober… Krei…
-#>  8 DEBKGVG20… 2025-01-03     4     4     1 NW    05120 05120 051200… Rems… Krei…
-#>  9 DEBKGVG20… 2020-11-17     4     4     1 NW    05122 05122 051220… Soli… Krei…
-#> 10 DEBKGVG20… 2025-04-11     4     4     1 NW    05124 05124 051240… Wupp… Krei…
-#> # ℹ 43 more rows
-#> # ℹ 16 more variables: ibz <int>, bem <chr>, nbd <chr>, sn_l <chr>, sn_r <chr>,
-#> #   sn_k <chr>, sn_v1 <chr>, sn_v2 <chr>, sn_g <chr>, fk_s3 <chr>, nuts <chr>,
-#> #   ars_0 <chr>, ags_0 <chr>, wsk <date>, dlm_id <chr>,
-#> #   geometry <MULTIPOLYGON [m]>
+#> Error in if (grepl("<|>", filter)) {    return("xml")}: argument is of length zero
 bkg_admin(sn_l == "05") # does the same thing
-#> Simple feature collection with 53 features and 26 fields
-#> Geometry type: MULTIPOLYGON
-#> Dimension:     XY
-#> Bounding box:  xmin: 4031313 ymin: 3029642 xmax: 4283898 ymax: 3269981
-#> Projected CRS: ETRS89-extended / LAEA Europe
-#> # A tibble: 53 × 27
-#>    objid      beginn       ade    gf   bsg lkz   ars   ags   sdv_ars gen   bez  
-#>    <chr>      <date>     <int> <int> <int> <chr> <chr> <chr> <chr>   <chr> <chr>
-#>  1 DEBKGVG20… 2025-01-03     4     4     1 NW    05111 05111 051110… Düss… Krei…
-#>  2 DEBKGVG20… 2025-01-03     4     4     1 NW    05112 05112 051120… Duis… Krei…
-#>  3 DEBKGVG20… 2025-01-03     4     4     1 NW    05113 05113 051130… Essen Krei…
-#>  4 DEBKGVG20… 2025-01-03     4     4     1 NW    05114 05114 051140… Kref… Krei…
-#>  5 DEBKGVG20… 2020-03-09     4     4     1 NW    05116 05116 051160… Mönc… Krei…
-#>  6 DEBKGVG20… 2025-01-03     4     4     1 NW    05117 05117 051170… Mülh… Krei…
-#>  7 DEBKGVG20… 2025-01-03     4     4     1 NW    05119 05119 051190… Ober… Krei…
-#>  8 DEBKGVG20… 2025-01-03     4     4     1 NW    05120 05120 051200… Rems… Krei…
-#>  9 DEBKGVG20… 2020-11-17     4     4     1 NW    05122 05122 051220… Soli… Krei…
-#> 10 DEBKGVG20… 2025-04-11     4     4     1 NW    05124 05124 051240… Wupp… Krei…
-#> # ℹ 43 more rows
-#> # ℹ 16 more variables: ibz <int>, bem <chr>, nbd <chr>, sn_l <chr>, sn_r <chr>,
-#> #   sn_k <chr>, sn_v1 <chr>, sn_v2 <chr>, sn_g <chr>, fk_s3 <chr>, nuts <chr>,
-#> #   ars_0 <chr>, ags_0 <chr>, wsk <date>, dlm_id <chr>,
-#> #   geometry <MULTIPOLYGON [m]>
+#> Error in if (grepl("<|>", filter)) {    return("xml")}: argument is of length zero
 bkg_admin(gen %LIKE% "Ber%") # districts starting with Ber*
-#> Simple feature collection with 4 features and 26 fields
-#> Geometry type: MULTIPOLYGON
-#> Dimension:     XY
-#> Bounding box:  xmin: 4082950 ymin: 2710124 xmax: 4576603 ymax: 3290780
-#> Projected CRS: ETRS89-extended / LAEA Europe
-#> # A tibble: 4 × 27
-#>   objid beginn       ade    gf   bsg lkz   ars   ags   sdv_ars gen   bez     ibz
-#>   <chr> <date>     <int> <int> <int> <chr> <chr> <chr> <chr>   <chr> <chr> <int>
-#> 1 DEBK… 2025-04-11     4     4     1 HE    06431 06431 064310… Berg… Land…    43
-#> 2 DEBK… 2026-02-17     4     4     1 RP    07231 07231 072310… Bern… Land…    43
-#> 3 DEBK… 2021-12-13     4     4     1 BY    09172 09172 091720… Berc… Land…    43
-#> 4 DEBK… 2025-04-11     4     4     1 BE    11000 11000 110000… Berl… Krei…    40
-#> # ℹ 15 more variables: bem <chr>, nbd <chr>, sn_l <chr>, sn_r <chr>,
-#> #   sn_k <chr>, sn_v1 <chr>, sn_v2 <chr>, sn_g <chr>, fk_s3 <chr>, nuts <chr>,
-#> #   ars_0 <chr>, ags_0 <chr>, wsk <date>, dlm_id <chr>,
-#> #   geometry <MULTIPOLYGON [m]>
+#> Error in if (grepl("<|>", filter)) {    return("xml")}: argument is of length zero
 
 # To query population and area, the key date must be December 31
 bkg_admin(ewz > 500000, key_date = "1231") # districts over 500k people
-#> Simple feature collection with 21 features and 28 fields
-#> Geometry type: MULTIPOLYGON
-#> Dimension:     XY
-#> Bounding box:  xmin: 4037375 ymin: 2773147 xmax: 4598913 ymax: 3429696
-#> Projected CRS: ETRS89-extended / LAEA Europe
-#> # A tibble: 21 × 29
-#>    objid      beginn       ade    gf   bsg lkz   ars   ags   sdv_ars gen   bez  
-#>    <chr>      <date>     <int> <int> <int> <chr> <chr> <chr> <chr>   <chr> <chr>
-#>  1 DEBKGVG20… 2025-01-03     4     4     1 HH    02000 02000 020000… Hamb… Krei…
-#>  2 DEBKGVG20… 2025-01-03     4     4     1 NI    03241 03241 032410… Regi… Land…
-#>  3 DEBKGVG20… 2025-04-11     4     4     1 HB    04011 04011 040110… Brem… Krei…
-#>  4 DEBKGVG20… 2025-01-03     4     4     1 NW    05111 05111 051110… Düss… Krei…
-#>  5 DEBKGVG20… 2025-01-03     4     4     1 NW    05112 05112 051120… Duis… Krei…
-#>  6 DEBKGVG20… 2025-01-03     4     4     1 NW    05113 05113 051130… Essen Krei…
-#>  7 DEBKGVG20… 2026-02-17     4     4     1 NW    05315 05315 053150… Köln  Krei…
-#>  8 DEBKGVG20… 2025-04-11     4     4     1 NW    05334 05334 053340… Städ… Kreis
-#>  9 DEBKGVG20… 2025-04-11     4     4     1 NW    05382 05382 053820… Rhei… Kreis
-#> 10 DEBKGVG20… 2026-02-17     4     4     1 NW    05562 05562 055620… Reck… Kreis
-#> # ℹ 11 more rows
-#> # ℹ 18 more variables: ibz <int>, bem <chr>, nbd <chr>, sn_l <chr>, sn_r <chr>,
-#> #   sn_k <chr>, sn_v1 <chr>, sn_v2 <chr>, sn_g <chr>, fk_s3 <chr>, nuts <chr>,
-#> #   ars_0 <chr>, ags_0 <chr>, wsk <date>, ewz <int>, kfl <dbl>, dlm_id <chr>,
-#> #   geometry <MULTIPOLYGON [m]>
+#> Error in if (grepl("<|>", filter)) {    return("xml")}: argument is of length zero
 bkg_admin(kfl <= 100, key_date = "1231") # districts with low land register area
-#> Simple feature collection with 75 features and 28 fields
-#> Geometry type: MULTIPOLYGON
-#> Dimension:     XY
-#> Bounding box:  xmin: 4097402 ymin: 2719179 xmax: 4603283 ymax: 3531335
-#> Projected CRS: ETRS89-extended / LAEA Europe
-#> # A tibble: 75 × 29
-#>    objid      beginn       ade    gf   bsg lkz   ars   ags   sdv_ars gen   bez  
-#>    <chr>      <date>     <int> <int> <int> <chr> <chr> <chr> <chr>   <chr> <chr>
-#>  1 DEBKGVG20… 2022-12-19     4     4     1 SH    01001 01001 010010… Flen… Krei…
-#>  2 DEBKGVG20… 2025-04-11     4     4     1 SH    01004 01004 010040… Neum… Krei…
-#>  3 DEBKGVG20… 2025-01-03     4     4     1 NI    03401 03401 034010… Delm… Krei…
-#>  4 DEBKGVG20… 2025-01-03     4     4     1 HB    04012 04012 040120… Brem… Krei…
-#>  5 DEBKGVG20… 2025-01-03     4     4     1 NW    05117 05117 051170… Mülh… Krei…
-#>  6 DEBKGVG20… 2025-01-03     4     4     1 NW    05119 05119 051190… Ober… Krei…
-#>  7 DEBKGVG20… 2025-01-03     4     4     1 NW    05120 05120 051200… Rems… Krei…
-#>  8 DEBKGVG20… 2020-11-17     4     4     1 NW    05122 05122 051220… Soli… Krei…
-#>  9 DEBKGVG20… 2025-01-03     4     4     1 NW    05316 05316 053160… Leve… Krei…
-#> 10 DEBKGVG20… 2022-12-19     4     4     1 NW    05916 05916 059160… Herne Krei…
-#> # ℹ 65 more rows
-#> # ℹ 18 more variables: ibz <int>, bem <chr>, nbd <chr>, sn_l <chr>, sn_r <chr>,
-#> #   sn_k <chr>, sn_v1 <chr>, sn_v2 <chr>, sn_g <chr>, fk_s3 <chr>, nuts <chr>,
-#> #   ars_0 <chr>, ags_0 <chr>, wsk <date>, ewz <int>, kfl <dbl>, dlm_id <chr>,
-#> #   geometry <MULTIPOLYGON [m]>
+#> Error in if (grepl("<|>", filter)) {    return("xml")}: argument is of length zero
 
 # Using `gf == 9`, you can exclude waterbodies like oceans
 states <- bkg_admin(scale = "5000", level = "lan", gf == 9)
+#> Error in if (grepl("<|>", filter)) {    return("xml")}: argument is of length zero
 plot(states$geometry)
-
+#> Error: object 'states' not found
 
 # Download historical data
 bkg_admin_archive(scale = "5000", level = "sta", year = "2021")
