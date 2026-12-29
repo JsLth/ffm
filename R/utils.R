@@ -49,7 +49,7 @@ unbox <- function(x) {
 
 "%zchar%" <- function(x, y) if (!nzchar(x)) y else x
 "%__%" <- function(x, y) if (!length(x)) y else x
-"%|||%" <- function(x, y) if (!is.null(x) && !all(is.na(x))) y else x
+"%|||%" <- function(x, y) if (is.null(x) || all(is.na(x))) y else x
 
 "%except%" <- function(x, y) {
   x <- try(x, silent = TRUE)
