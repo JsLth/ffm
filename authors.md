@@ -11,12 +11,12 @@ Source:
 [`DESCRIPTION`](https://github.com/jslth/ffm/blob/main/DESCRIPTION)
 
 Lieth J (2026). *ffm: Download Official Spatial Data from Germany*. R
-package version 0.1.2, <https://github.com/jslth/ffm/>.
+package version 0.2.0, <https://github.com/jslth/ffm/>.
 
     @Manual{,
       title = {ffm: Download Official Spatial Data from Germany},
       author = {Jonas Lieth},
       year = {2026},
-      note = {R package version 0.1.2},
+      note = {R package version 0.2.0},
       url = {https://github.com/jslth/ffm/},
     }

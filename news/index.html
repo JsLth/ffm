@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ffm</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,6 +42,31 @@
       <small>Source: <a href="https://github.com/jslth/ffm/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.2.0" id="ffm-020">ffm 0.2.0<a class="anchor" aria-label="anchor" href="#ffm-020"></a></h2>
+<ul><li>New query operators supported:
+<ul><li>
+<code><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na()</a></code> (CQL: <code>IS NULL</code>, XML: <code>&lt;fes:PropertyIsNull&gt;</code>)</li>
+<li>
+<code>!</code> (CQL: <code>NOT</code>, XML: <code>Not</code>)</li>
+<li>
+<code>&amp;</code> (CQL: <code>AND</code>, XML: <code>And</code>)</li>
+<li>
+<code>|</code> (CQL: <code>OR</code>, XML: <code>Or</code>)</li>
+<li>
+<code>()</code> (only useful for order operations in CQL)</li>
+</ul></li>
+<li>
+<code>%LIKE%</code> and <code>%ILIKE%</code> now support <code>*</code> as a wildcard operator. <code>%</code> is always converted to <code>*</code> internally to prevent encoding issues.</li>
+<li>
+<code>%ILIKE%</code> is now supported on XML using <code>matchCase='false'</code>.</li>
+<li>
+<code>%in%</code> now works on length-1 vectors in CQL.</li>
+<li>
+<code><a href="../reference/wfs_filter.html">wfs_filter()</a></code> now detects the language of filter inputs automatically.</li>
+<li>XML filters can now be provided using <code>filter</code>. Previously, XML filters were stacked in <code><a href="../reference/wfs_filter.html">wfs_filter()</a></code> corrupting them in the final query.</li>
+<li>HTML errors are now correctly wrapped. They can occur when a query cannot be processed.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.3" id="ffm-013">ffm 0.1.3<a class="anchor" aria-label="anchor" href="#ffm-013"></a></h2>
 <ul><li>always wrap values in brackets when CQL operator ‘IN’ is used.</li>

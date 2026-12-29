@@ -95,6 +95,6 @@ bkg_wcs(
 #> resolution  : 200, 200  (x, y)
 #> extent      : 548300, 552300, 5800900, 5804900  (xmin, xmax, ymin, ymax)
 #> coord. ref. : ETRS89 / UTM zone 32N (EPSG:25832)
-#> source      : file1f70f026c59
-#> name        : file1f70f026c59
+#> source      : file1db98e3e10f
+#> name        : file1db98e3e10f
 ```
