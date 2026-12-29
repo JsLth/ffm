@@ -87,9 +87,11 @@ bkg_wfs <- function(type_name,
                     filter = NULL,
                     server = sgx_base(),
                     ...) {
-  method <- method %||%
-    switch(class(filter)[1], xml_filter = "POST", cql_filter = "GET") %||%
-    switch(default_query_lang(), cql = "GET", xml = "POST")
+  if (is.null(method)) {
+    lang <- get_lang_from_filter(filter) %||%
+      default_query_lang()
+    method <- switch(lang, cql = "GET", xml = "POST")
+  }
 
   if (!is.null(epsg)) {
     epsg <- sprintf("EPSG:%s", epsg)
@@ -126,13 +128,7 @@ bkg_wfs <- function(type_name,
     )
   )
 
-  if (nchar(req$url) > 2048) {
-    cli::cli_abort(c(
-      "Query is too large to be handled by CQL queries.",
-      "i" = "Consider setting `options(ffm_query_language = \"xml\")`.",
-      "i" = "Alternatively, try to reduce the size of your query."
-    ))
-  }
+  check_query_size(req)
 
   if (isTRUE(getOption("ffm_debug", FALSE))) {
     switch(
@@ -307,6 +303,17 @@ parse_html_error <- function(html) {
 
 unescape_xml <- function(x) {
   xml2::xml_text(xml2::read_xml(sprintf("<x>%s</x>", x)))
+}
+
+
+check_query_size <- function(req) {
+  if (nchar(req$url) > 2048) {
+    cli::cli_abort(c(
+      "Query is too large to be handled by CQL queries.",
+      "i" = "Consider setting `options(ffm_query_language = \"xml\")`.",
+      "i" = "Alternatively, try to reduce the size of your query."
+    ))
+  }
 }
 
 

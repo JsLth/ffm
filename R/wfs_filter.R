@@ -134,8 +134,9 @@ wfs_filter <- function(...,
     get_lang_from_filter(filter) %||%
     default_query_lang()
   rlang::arg_match(lang, c("xml", "cql"))
-  filter_fun <- switch(lang, cql = cql_filter, xml = xml_filter)
+  check_filter(filter, lang = lang)
 
+  filter_fun <- switch(lang, cql = cql_filter, xml = xml_filter)
   filter_fun(
     ...,
     filter = filter,
@@ -215,17 +216,46 @@ default_query_lang <- function() {
 }
 
 
+is_wfs_filter <- function(x) {
+  inherits(x, c("cql_filter", "xml_filter"))
+}
+
+
 get_lang_from_filter <- function(filter) {
   if (is.null(filter)) {
     return(NULL)
   }
 
   cls <- class(filter)
-  if (grepl("(cql|xml)_filter", cls)) {
+  if (is_wfs_filter(filter)) {
     return(strsplit(cls, "_")[[1]][1])
   }
 
-  if (grepl("<|>", filter)) {
-    return("xml")
+  if (is.character(filter)) {
+    # XML queries always have to start with a pointy bracket
+    if (startsWith(trimws(filter), "<")) {
+      "xml"
+    } else {
+      "cql"
+    }
+  }
+}
+
+
+check_filter <- function(filter, lang) {
+  if (is.null(filter)) return()
+  if (!is_string(filter) && !is_wfs_filter(filter)) {
+    cli::cli_abort(paste(
+      "Argument `filter` is expected to be a single character",
+      "string or a query created by `wfs_filter()`."
+    ))
+  }
+
+  filter_lang <- get_lang_from_filter(filter)
+  if (!is.null(filter_lang) && !identical(filter_lang, lang)) {
+    cli::cli_abort(c(
+      "Argument `filter` is a filter of type {filter_lang}.",
+      "i" = "Expected a filter of type {lang}."
+    ))
   }
 }

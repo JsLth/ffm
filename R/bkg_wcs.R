@@ -57,13 +57,7 @@ bkg_wcs <- function(coverage_id,
     )
   )
 
-  if (nchar(req$url) > 2048) {
-    cli::cli_abort(c(
-      "Query is too large to be handled by CQL queries.",
-      "i" = "Consider setting `options(ffm_query_language = \"xml\")`.",
-      "i" = "Alternatively, try to reduce the size of your query."
-    ))
-  }
+  check_query_size(req)
 
   if (isTRUE(getOption("ffm_debug", FALSE))) {
     switch(

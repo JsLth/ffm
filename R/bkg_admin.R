@@ -79,7 +79,9 @@
 #' queries, XML is really a pain to work with and I'm not confident in my
 #' approach to construct XML queries. You can control whether to send GET or
 #' POST requests by setting \code{options(ffm_query_language = "xml")}
-#' or \code{options(ffm_query_language = "cql")}.
+#' or \code{options(ffm_query_language = "cql")}. Alternatively, you can
+#' pass the language to a filter directly using
+#' \code{wfs_filter(..., lang = "xml")}.
 #'
 #' @examplesIf getFromNamespace("ffm_run_examples", ns = "ffm")()
 #' # You can use R-like operators to query the WFS

@@ -83,7 +83,7 @@ test_that("xml filters works with vectors", {
   fl5 <- wfs_filter(test >= 2)
   fl6 <- wfs_filter(test <= 2)
   fl7 <- wfs_filter(test %LIKE% "a")
-  expect_error(wfs_filter(test %ILIKE% "a"))
+  fl8 <- wfs_filter(test %ILIKE% "a")
 
   expect_match(format(fl1), "^<fes:Filter>")
   expect_match(format(fl1), "<fes:PropertyIsEqualTo>")
@@ -92,7 +92,8 @@ test_that("xml filters works with vectors", {
   expect_match(format(fl4), "<fes:PropertyIsLessThan>")
   expect_match(format(fl5), "<fes:PropertyIsGreaterThanOrEqualTo>")
   expect_match(format(fl6), "<fes:PropertyIsLessThanOrEqualTo>")
-  expect_match(format(fl7), "<fes:PropertyIsLike wildCard=\"%\" singleChar=\"_\" escapeChar=\"\\\\\">")
+  expect_match(format(fl7), '<fes:PropertyIsLike wildCard="*" singleChar="_" escapeChar="\\">', fixed = TRUE)
+  expect_match(format(fl8), '<fes:PropertyIsLike wildCard="*" singleChar="_" escapeChar="\\" matchCase="false">', fixed = TRUE)
 
   vec <- c("a", "b")
   fl8 <- wfs_filter(test == vec)
@@ -147,7 +148,10 @@ test_that("xml filters can do multiple filters", {
 
 
 test_that("xml helpers work", {
-  expect_equal(format(wfs_filter(filter = "test")), "<fes:Filter>test</fes:Filter>")
+  expect_equal(
+    format(wfs_filter(filter = "<test>test</test>")),
+    "<fes:Filter>\n  <test>test</test>\n</fes:Filter>"
+  )
 
   expect_equal(make_node("a", list()), list(list(a = list())))
   expect_null(make_node("a", NULL))
@@ -160,7 +164,7 @@ test_that("xml helpers work", {
 
   xml2 <- make_wfs_xml("test", properties = "prop")
   expect_match(as.character(xml2), "<wfs:PropertyName>prop</wfs:PropertyName>")
-  expect_no_failure(make_wfs_xml("test", filter = list(NULL)))
+  expect_no_error(make_wfs_xml("test", filter = list(NULL)))
 
   xml3 <- make_wfs_xml("prefix:test")
   expect_match(as.character(xml3), "xmlns:prefix")
@@ -237,4 +241,24 @@ test_that("xml filters of multiple queries are combined with And", {
   x <- format(wfs_filter(!is.na(a), b == 1, lang = "xml"))
   expect_match(x, "<fes:And>", fixed = TRUE)
   expect_match(x, "<fes:Not>", fixed = TRUE)
+})
+
+
+test_that("language detection works", {
+  expect_error(
+    wfs_filter(
+      filter = "<fes:Not>
+        <fes:PropertyIsNull>
+          <fes:ValueReference>aussprache</fes:ValueReference>
+        </fes:PropertyIsNull>
+      </fes:Not>",
+      lang = "cql"
+    ),
+    "is a filter of type xml"
+  )
+
+  expect_error(
+    wfs_filter(filter = "aussprache IS NOT NULL", lang = "xml"),
+    "is a filter of type cql"
+  )
 })
