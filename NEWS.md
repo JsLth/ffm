@@ -10,6 +10,7 @@
 - `%ILIKE%` is now supported on XML using `matchCase='false'`.
 - `%in%` now works on length-1 vectors in CQL.
 - `wfs_filter()` now detects the language of filter inputs automatically.
+- Added pre-checks to polygon filters and increased GML version of input polygons to prevent cryptic errors downstream.
 - XML filters can now be provided using `filter`. Previously, XML filters were stacked in `wfs_filter()` corrupting them in the final query.
 - HTML errors are now correctly wrapped. They can occur when a query cannot be processed.
 

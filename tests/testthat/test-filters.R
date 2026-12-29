@@ -38,7 +38,7 @@ test_that("cql filters can do spatial predicates", {
   fl1 <- wfs_filter(bbox = bbox)
   fl2 <- wfs_filter(poly = sf::st_as_sfc(bbox))
   expect_match(fl1, "1 3, 2 3, 2 4, 1 4, 1 3", fixed = TRUE)
-  expect_match(fl2, "1 3, 2 3, 2 4, 1 4, 1 3", fixed = TRUE)
+  expect_match(fl2, "1 3, 1 4, 2 4, 2 3, 1 3", fixed = TRUE)
 
   fl3 <- wfs_filter(bbox = bbox, predicate = "equals")
   expect_match(fl3, "equals(", fixed = TRUE)
@@ -107,7 +107,7 @@ test_that("xml filters can do spatial predicates", {
   fl1 <- format(wfs_filter(bbox = bbox))
   fl2 <- format(wfs_filter(poly = sf::st_as_sfc(bbox)))
   expect_match(fl1, "<gml:posList>1 3 2 3 2 4 1 4 1 3</gml:posList>", fixed = TRUE)
-  expect_match(fl2, "<gml:posList>1 3 2 3 2 4 1 4 1 3</gml:posList>", fixed = TRUE)
+  expect_match(fl2, "<gml:posList>1 3 1 4 2 4 2 3 1 3</gml:posList>", fixed = TRUE)
 
   fl3 <- format(wfs_filter(bbox = bbox, predicate = "equals"))
   expect_match(fl3, "<fes:Equals>", fixed = TRUE)

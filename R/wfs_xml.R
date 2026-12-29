@@ -98,7 +98,7 @@ xml_spatial <- function(bbox = NULL,
                         geom = "geom",
                         default_crs = 25832) {
   if (!is.null(poly)) {
-    poly <- sf::st_union(poly)
+    poly <- prepare_poly(poly)
     poly <- xml_predicate(
       poly,
       predicate = predicate,
@@ -141,12 +141,34 @@ xml_predicate <- function(poly,
 
 
 st_as_gml <- function(x) {
-  tempf <- tempfile()
-  sf::st_write(x, tempf, driver = "GML", quiet = TRUE)
+  tempf <- tempfile(fileext = ".gml")
+  on.exit(unlink(c(tempf, sub("gml$", "xsd", tempf), sub("gml$", "gfs", tempf))))
+  sf::st_write(
+    x,
+    tempf,
+    driver = "GML",
+    dataset_options = "FORMAT=GML3",
+    quiet = TRUE
+  )
   poly_gml <- xml2::read_xml(tempf)
   ns <- xml2::xml_ns(poly_gml)
   poly_gml <- xml2::xml_find_first(poly_gml, ".//ogr:geometryProperty", ns = ns)
+  gml_add_ids(poly_gml, ns)
   xml2::as_list(poly_gml, ns = ns)
+}
+
+
+gml_add_ids <- function(node, ns) {
+  types <- c(
+    "Point", "LineString", "Curve", "Polygon", "Surface",
+    "MultiPoint", "MultiCurve", "MultiSurface", "MultiGeometry"
+  )
+  cond <- paste(sprintf("local-name() = '%s'", types), collapse = " or ")
+  geoms <- xml2::xml_find_all(node, sprintf(".//*[%s]", cond), ns = ns)
+  for (i in seq_along(geoms)) {
+    xml2::xml_set_attr(geoms[[i]], "gml:id", sprintf("g%d", i), ns = ns)
+  }
+  invisible(node)
 }
 
 

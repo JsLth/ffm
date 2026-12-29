@@ -53,7 +53,7 @@ cql_spatial <- function(bbox = NULL,
                         geom = "geom",
                         default_crs = 25832) {
   if (!is.null(poly)) {
-    poly <- sf::st_union(poly)
+    poly <- prepare_poly(poly)
     poly <- cql_predicate(
       poly,
       predicate = predicate,

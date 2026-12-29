@@ -101,8 +101,8 @@
 #' wfs_filter(ags %LIKE% "05*", lang = "xml")
 #'
 #' bbox <- c(xmin = 5, ymin = 50, xmax = 7, ymax = 52)
-#' wfs_filter(bbox = bbox, lang = "cql")
-#' wfs_filter(bbox = bbox, lang = "xml")
+#' wfs_filter(bbox = bbox, lang = "cql", default_crs = 4326)
+#' wfs_filter(bbox = bbox, lang = "xml", default_crs = 4326)
 #'
 #' # Using `filter`, more complex queries can be built.
 #' wfs_filter(ars %LIKE% "*0", filter = "regierungs IS NOT NULL")
@@ -258,4 +258,16 @@ check_filter <- function(filter, lang) {
       "i" = "Expected a filter of type {lang}."
     ))
   }
+}
+
+
+prepare_poly <- function(poly) {
+  # Drop Z dimension and repair geometries
+  poly <- sf::st_make_valid(sf::st_zm(poly))
+
+  if (any(sf::st_is_empty(poly))) {
+    cli::cli_abort("At least one geometry in `poly` is empty.")
+  }
+
+  sf::st_union(poly)
 }
