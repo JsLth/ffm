@@ -10,6 +10,7 @@
 #'
 #' @inheritParams bkg_admin
 #' @inheritParams wfs_filter
+#' @inheritSection wfs_filter Operators
 #' @inheritSection bkg_admin Query language
 #'
 #' @returns An sf dataframe with polygon geometries and the following columns:

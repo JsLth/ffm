@@ -17,30 +17,12 @@ bkg_clc(
 )
 }
 \arguments{
-\item{...}{Used to construct CQL filters. Dot arguments accept an R-like
-syntax that is converted to CQL queries internally. These queries basically
-consist of a property name on the left, an aribtrary vector on the right,
-and an operator that links both sides. If multiple queries are provided,
-they will be chained with \code{AND}. The following operators and their
-respective equivalents in CQL and XML are supported:
-
-\tabular{lll}{
-\strong{R} \tab \strong{CQL} \tab \strong{XML}\cr
-\code{==} \tab \code{=} \tab \code{PropertyIsEqualTo}\cr
-\code{!=} \tab \code{<>} \tab \code{PropertyIsNotEqualTo}\cr
-\code{<} \tab \code{<} \tab \code{PropertyIsLessThan}\cr
-\code{>} \tab \code{>} \tab \code{PropertyIsGreaterThan}\cr
-\code{>=} \tab \code{>=} \tab \code{PropertyIsGreaterThanOrEqualTo}\cr
-\code{<=} \tab \code{<=} \tab \code{PropertyIsLessThanOrEqualTo}\cr
-\code{\%LIKE\%} \tab \code{LIKE} \tab \code{PropertyIsLike}\cr
-\code{\%ILIKE\%} \tab \code{ILIKE} \tab\cr
-\code{\%in\%} \tab \code{IN} \tab \code{PropertyIsEqualTo} and \code{Or}
-}
-
-To construct more complex queries, you can use the \code{filter} argument
-to pass CQL queries directly. Also note that you can switch between
-CQL and XML queries using \code{options(ffm_query_language = "xml")}.
-See also \code{\link{wfs_filter}}.}
+\item{...}{Used to construct filters. Dot arguments accept an R-like
+syntax that is converted to CQL or XML queries internally. These queries
+basically consist of a property name on the left, an aribtrary vector on the
+right, and an operator that links both sides. If multiple queries are provided,
+they will be chained with \code{AND}. For a list of supported operators, see
+section 'Operators'.}
 
 \item{year}{Version year of the dataset. You can use \code{latest} to
 retrieve the latest dataset version available on the BKG's geodata center.
@@ -100,6 +82,45 @@ both land cover and land use.
 
 This function interfaces the \code{wfs_clc5_*} products of the BKG.
 }
+\section{Operators}{
+
+The following operators and their respective equivalents in CQL and
+XML are supported:
+
+\tabular{lll}{
+\strong{R} \tab \strong{CQL} \tab \strong{XML}\cr
+\code{==} \tab \code{=} \tab \code{PropertyIsEqualTo}\cr
+\code{!=} \tab \code{<>} \tab \code{PropertyIsNotEqualTo}\cr
+\code{<} \tab \code{<} \tab \code{PropertyIsLessThan}\cr
+\code{>} \tab \code{>} \tab \code{PropertyIsGreaterThan}\cr
+\code{>=} \tab \code{>=} \tab \code{PropertyIsGreaterThanOrEqualTo}\cr
+\code{<=} \tab \code{<=} \tab \code{PropertyIsLessThanOrEqualTo}\cr
+\code{\%LIKE\%} \tab \code{LIKE} \tab \code{PropertyIsLike}\cr
+\code{\%ILIKE\%} \tab \code{ILIKE} \tab\cr
+\code{\%in\%} \tab \code{IN} \tab \code{PropertyIsEqualTo} and \code{Or}\cr
+\code{is.na()} \tab \code{IS NULL} \tab \code{PropertyIsNull}\cr
+\code{!} \tab \code{NOT} \tab \code{Not}\cr
+\code{&} \tab \code{AND} \tab \code{And}\cr
+\code{|} \tab \code{OR} \tab \code{Or}
+}
+
+Queries using \code{\%LIKE\%} or \code{\%ILIKE\%} can use \code{*} or \code{\%}
+as wildcards. For example, \code{"*burg"} would match various cities ending
+in "burg".
+
+In CQL, the order of operations can be controlled using parantheses. In XML,
+parantheses work, but have no practical effect.
+
+Note that comparisons never match missing values, so \code{!(col == "a")} does
+not return rows where \code{col} is \code{NA}. Add \code{| is.na(col)} to do
+that.
+
+To construct more complex queries, you can use the \code{filter} argument
+to pass raw CQL or XML directly. Also note that you can switch between
+CQL and XML queries using \code{options(ffm_query_language = "xml")}.
+See also \code{\link{wfs_filter}}.
+}
+
 \section{Query language}{
 
 By default, WFS requests use CQL (Contextual Query Language) queries for

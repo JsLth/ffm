@@ -175,3 +175,66 @@ test_that("manual filters work the same as automatic filters", {
   f2 <- wfs_filter(filter = wfs_filter(sn_l == "05", lang = "xml"), lang = "xml")
   expect_identical(f1, f2)
 })
+
+# Logical operators ----
+test_that("cql supports negation, null tests and logic", {
+  old <- options(ffm_query_language = "cql")
+  on.exit(options(old))
+  f <- function(x) unclass(x)
+  expect_equal(f(wfs_filter(is.na(a))), "a IS NULL")
+  expect_equal(f(wfs_filter(!is.na(a))), "NOT (a IS NULL)")
+  expect_equal(f(wfs_filter(!(a %LIKE% "x"))), "NOT (a LIKE 'x')")
+  expect_equal(f(wfs_filter(!a %LIKE% "x")), "NOT (a LIKE 'x')")
+  expect_equal(f(wfs_filter(a == 1 & b == 2)), "a = 1 AND b = 2")
+  expect_equal(f(wfs_filter(a == 1 | b == 2)), "a = 1 OR b = 2")
+  expect_equal(
+    f(wfs_filter((a == 1 | b == 2) & is.na(c))),
+    "(a = 1 OR b = 2) AND c IS NULL"
+  )
+  expect_equal(f(wfs_filter(!(a == 1 | b == 2))), "NOT (a = 1 OR b = 2)")
+  expect_equal(f(wfs_filter(!(a %in% c(1, 2)))), "NOT (a IN (1, 2))")
+  expect_equal(
+    f(wfs_filter((a == 1 & b == 2) | c == 3)),
+    "(a = 1 AND b = 2) OR c = 3"
+  )
+  expect_equal(
+    f(wfs_filter(a == 1 & b == 2 | c == 3)),
+    "a = 1 AND b = 2 OR c = 3"
+  )
+  expect_equal(f(wfs_filter(a == 1 | b == 2, c == 3)), "(a = 1 OR b = 2) AND c = 3")
+  expect_equal(
+    f(wfs_filter(!(a == 1 & is.na(b)), c == 3)),
+    "NOT (a = 1 AND b IS NULL) AND c = 3"
+  )
+  expect_error(wfs_filter(is.na(a == 1)), "name of a")
+  expect_error(wfs_filter(is.na(a, b)), "name of a")
+  expect_error(wfs_filter(!(a && 1)), "not supported")
+})
+
+
+test_that("xml supports negation, null tests and logic", {
+  fx <- function(...) format(wfs_filter(..., lang = "xml"))
+  has <- function(x, ...) {
+    for (p in c(...)) expect_match(x, p, fixed = TRUE)
+  }
+
+  has(fx(is.na(a)), "<fes:PropertyIsNull>", "<fes:ValueReference>a<")
+  has(fx(!is.na(a)), "<fes:Not>", "<fes:PropertyIsNull>")
+  has(fx(!(a %LIKE% "x")), "<fes:Not>", "<fes:PropertyIsLike")
+  has(fx(a == 1 & b == 2), "<fes:And>", "PropertyIsEqualTo")
+  has(fx(a == 1 | b == 2), "<fes:Or>")
+  has(
+    fx((a == 1 | b == 2) & is.na(c)),
+    "<fes:And>", "<fes:Or>", "<fes:PropertyIsNull>"
+  )
+  has(fx(!(a %in% c(1, 2))), "<fes:Not>", "<fes:Or>")
+  expect_error(fx(is.na(a == 1)), "name of a")
+  expect_error(fx(!(a && 1)), "not supported")
+})
+
+
+test_that("xml filters of multiple queries are combined with And", {
+  x <- format(wfs_filter(!is.na(a), b == 1, lang = "xml"))
+  expect_match(x, "<fes:And>", fixed = TRUE)
+  expect_match(x, "<fes:Not>", fixed = TRUE)
+})

@@ -7,6 +7,7 @@
 #'
 #' @inheritParams bkg_admin
 #' @inheritParams wfs_filter
+#' @inheritSection wfs_filter Operators
 #' @inheritSection bkg_admin Query language
 #'
 #' @returns A dataframe containing the following columns: \itemize{

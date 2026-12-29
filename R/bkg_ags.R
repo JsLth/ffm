@@ -7,6 +7,7 @@
 #' These functions interface the \code{wfs_gnde} product of the BKG.
 #'
 #' @inheritParams bkg_admin
+#' @inheritSection wfs_filter Operators
 #' @returns A dataframe containing the respective identifier and geographical
 #' names related to their state, government region, district and municipality.
 #' \code{bkg_ars} additionally returns the name of the administrative

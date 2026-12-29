@@ -13,6 +13,7 @@
 #' \code{"local_courts"}, \code{"regional_courts"}, or
 #' \code{"higher_regional_courts"}.
 #' @inheritParams bkg_admin
+#' @inheritSection wfs_filter Operators
 #' @inheritSection bkg_admin Query language
 #'
 #' @returns An sf tibble with multipolygon geometries and the following

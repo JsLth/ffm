@@ -29,6 +29,7 @@
 #' @param scale Scale of the geometries. Can be \code{"250"}
 #' (1:250,000) or \code{"1000"} (1:1,000,000). Defaults to \code{"250"}.
 #' @inheritParams bkg_admin
+#' @inheritSection wfs_filter Operators
 #' @inheritSection bkg_admin Query language
 #'
 #' @returns An sf tibble with the geometry suggested by \code{shape}.

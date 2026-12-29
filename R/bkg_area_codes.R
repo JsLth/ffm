@@ -6,6 +6,8 @@
 #' This function interfaces the \code{wfs_gnde} product of the BKG.
 #'
 #' @inheritParams bkg_admin
+#' @inheritSection bkg_admin Query language
+#' @inheritSection wfs_filter Operators
 #'
 #' @section Query language:
 #' While other WFS interfaces like \code{\link{bkg_admin}} allow querying

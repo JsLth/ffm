@@ -10,6 +10,8 @@
 #'
 #' @inheritParams bkg_admin
 #' @inheritParams wfs_filter
+#' @inheritSection wfs_filter Operators
+#' @inheritSection bkg_admin Query language
 #'
 #' @returns An sf dataframe with multipolygon geometries and the following
 #' columns: `r rd_properties_list(debkgid, nnid, name, ars, oba, kfz, geola, geobr, gkre, gkho, utmre, utmho)`

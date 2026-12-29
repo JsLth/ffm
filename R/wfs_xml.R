@@ -15,7 +15,7 @@ xml_filter <- function(...,
   }
   filter <- drop_filter_node(filter)
 
-  ops <- unbox(lapply(dots, xml_operators)) %__% NULL
+  ops <- do.call(c, lapply(dots, function(q) xml_node(parse_quo(q))))
   geom_filter <- xml_spatial(
     bbox = bbox,
     poly = poly,
@@ -150,30 +150,59 @@ st_as_gml <- function(x) {
 }
 
 
-xml_operators <- function(quo, link = NULL) {
-  query <- parse_pseudo_query(quo)
+xml_node <- function(node) {
+  switch(
+    node$type,
+    cmp = xml_operators(node),
+    null = make_node(
+      "fes:PropertyIsNull",
+      list(make_node("fes:ValueReference", node$lhs))
+    ),
+    paren = xml_node(node$x),
+    not = make_node("fes:Not", xml_node(node$x)),
+    and = make_node(
+      "fes:And",
+      list(xml_node(node$x), xml_node(node$y))
+    ),
+    or = make_node(
+      "fes:Or",
+      list(xml_node(node$x), xml_node(node$y))
+    )
+  )
+}
+
+
+xml_operators <- function(query) {
   rhs <- query$rhs
   lhs <- query$lhs
   operator <- query$operator
 
   if (!operator %in% names(xml_all_operators)) {
-    expr <- rlang::expr_deparse(rlang::quo_get_expr(quo))
+    expr <- rlang::expr_deparse(query$expr)
     cli::cli_abort(c(
       "Operator `{operator}` is not supported in `{expr}`.",
       "i" = "Try one of the following operators: {names(xml_all_operators)}."
     ))
   }
 
-  attrs <- if (identical(operator, "%LIKE%")) {
-    list(
+  attrs <- switch(
+    operator,
+    "%LIKE%" = list(
       wildCard = "*",
       singleChar = "_",
       escapeChar = "\\"
+    ),
+    "%ILIKE%" = list(
+      wildCard = "*",
+      singleChar = "_",
+      escapeChar = "\\",
+      matchCase = "false"
     )
-  }
+  )
 
   operator <- do.call(switch, c(list(operator), xml_all_operators))
 
+  # Replace % with * internally, because % can lead to some awkward encoding issues
   if (!is.null(attrs)) {
     rhs <- gsub("%", "*", rhs, fixed = TRUE)
   }
@@ -188,6 +217,8 @@ xml_operators <- function(quo, link = NULL) {
 
   if (length(rhs) > 1) {
     query <- make_node("fes:Or", query)
+  } else {
+    query <- query[[1]]
   }
 
   query
@@ -283,5 +314,6 @@ xml_all_operators <- list(
   ">=" = "PropertyIsGreaterThanOrEqualTo",
   "<=" = "PropertyIsLessThanOrEqualTo",
   "%LIKE%" = "PropertyIsLike",
+  "%ILIKE%" = "PropertyIsLike",
   "%in%" = "PropertyIsEqualTo"
 )

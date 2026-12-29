@@ -24,6 +24,7 @@
 #' the output. Note that setting this to \code{TRUE} requires an additional
 #' web request. Defaults to \code{FALSE}.
 #' @inheritParams bkg_admin
+#' @inheritSection wfs_filter Operators
 #'
 #' @returns A dataframe containing the following columns:
 #' `r rd_properties_list(nnid, landesCode, beschreibung, geoLaenge, geoBreite, hoehe, hoeheger, groesse, ewz, ewzger, ags, gemteil, virtuell, ars)`

@@ -31,30 +31,6 @@
 #' in the new year. If \code{"1231"}, population data is attached, otherwise
 #' not. Note that population data is not available at all scales (usually
 #' 250 and 1000). Defaults to "0101".
-#' @param ... Used to construct CQL filters. Dot arguments accept an R-like
-#' syntax that is converted to CQL queries internally. These queries basically
-#' consist of a property name on the left, an aribtrary vector on the right,
-#' and an operator that links both sides. If multiple queries are provided,
-#' they will be chained with \code{AND}. The following operators and their
-#' respective equivalents in CQL and XML are supported:
-#'
-#' \tabular{lll}{
-#' \strong{R} \tab \strong{CQL} \tab \strong{XML}\cr
-#' \code{==} \tab \code{=} \tab \code{PropertyIsEqualTo}\cr
-#' \code{!=} \tab \code{<>} \tab \code{PropertyIsNotEqualTo}\cr
-#' \code{<} \tab \code{<} \tab \code{PropertyIsLessThan}\cr
-#' \code{>} \tab \code{>} \tab \code{PropertyIsGreaterThan}\cr
-#' \code{>=} \tab \code{>=} \tab \code{PropertyIsGreaterThanOrEqualTo}\cr
-#' \code{<=} \tab \code{<=} \tab \code{PropertyIsLessThanOrEqualTo}\cr
-#' \code{\%LIKE\%} \tab \code{LIKE} \tab \code{PropertyIsLike}\cr
-#' \code{\%ILIKE\%} \tab \code{ILIKE} \tab\cr
-#' \code{\%in\%} \tab \code{IN} \tab \code{PropertyIsEqualTo} and \code{Or}
-#'}
-#'
-#' To construct more complex queries, you can use the \code{filter} argument
-#' to pass CQL queries directly. Also note that you can switch between
-#' CQL and XML queries using \code{options(ffm_query_language = "xml")}.
-#' See also \code{\link{wfs_filter}}.
 #' @param epsg An EPSG code specifying a coordinate reference system of the
 #' output. If you're unsure what this means, try running
 #' \code{sf::st_crs(...)$epsg} on a spatial object that you are working with.
@@ -66,6 +42,7 @@
 #' files, otherwise the main file is read.
 #' @inheritParams wfs_filter
 #' @inheritParams bkg_nuts
+#' @inheritSection wfs_filter Operators
 #'
 #' @returns An sf dataframe with multipolygon geometries and different columns
 #' depending on the geometry type.
@@ -106,7 +83,7 @@
 #'
 #' @examplesIf getFromNamespace("ffm_run_examples", ns = "ffm")()
 #' # You can use R-like operators to query the WFS
-#' bkg_admin(ags %LIKE% "05%") # districts in NRW
+#' bkg_admin(ags %LIKE% "05*") # districts in NRW
 #' bkg_admin(sn_l == "05") # does the same thing
 #' bkg_admin(gen %LIKE% "Ber%") # districts starting with Ber*
 #'

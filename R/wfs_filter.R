@@ -5,7 +5,12 @@
 #' \code{ffm} functions that interact with a WFS (e.g., \code{\link{bkg_admin}},
 #' \code{\link{bkg_clc}} or \code{bkb_geonames}).
 #'
-#' @inheritParams bkg_admin
+#' @param ... Used to construct filters. Dot arguments accept an R-like
+#' syntax that is converted to CQL or XML queries internally. These queries
+#' basically consist of a property name on the left, an aribtrary vector on the
+#' right, and an operator that links both sides. If multiple queries are provided,
+#' they will be chained with \code{AND}. For a list of supported operators, see
+#' section 'Operators'.
 #' @param filter A character string containing a valid CQL or XML filter. This
 #' string is appended to the query constructed through \code{...}. Use this
 #' argument to construct more complex filters. Defaults to \code{NULL}.
@@ -42,21 +47,72 @@
 #' like the one used by \code{\link{bkg_geonames}} only support XML. If
 #' \code{NULL}, defaults to \code{getOption("ffm_query_language")}.
 #'
+#' @section Operators: 
+#' The following operators and their respective equivalents in CQL and
+#' XML are supported:
+#'
+#' \tabular{lll}{
+#'  \strong{R} \tab \strong{CQL} \tab \strong{XML}\cr
+#'  \code{==} \tab \code{=} \tab \code{PropertyIsEqualTo}\cr
+#'  \code{!=} \tab \code{<>} \tab \code{PropertyIsNotEqualTo}\cr
+#'  \code{<} \tab \code{<} \tab \code{PropertyIsLessThan}\cr
+#'  \code{>} \tab \code{>} \tab \code{PropertyIsGreaterThan}\cr
+#'  \code{>=} \tab \code{>=} \tab \code{PropertyIsGreaterThanOrEqualTo}\cr
+#'  \code{<=} \tab \code{<=} \tab \code{PropertyIsLessThanOrEqualTo}\cr
+#'  \code{\%LIKE\%} \tab \code{LIKE} \tab \code{PropertyIsLike}\cr
+#'  \code{\%ILIKE\%} \tab \code{ILIKE} \tab\cr
+#'  \code{\%in\%} \tab \code{IN} \tab \code{PropertyIsEqualTo} and \code{Or}\cr
+#'  \code{is.na()} \tab \code{IS NULL} \tab \code{PropertyIsNull}\cr
+#'  \code{!} \tab \code{NOT} \tab \code{Not}\cr
+#'  \code{&} \tab \code{AND} \tab \code{And}\cr
+#'  \code{|} \tab \code{OR} \tab \code{Or}
+#' }
+#' 
+#' Queries using \code{%LIKE%} or \code{%ILIKE%} can use \code{*} or \code{%}
+#' as wildcards. For example, \code{"*burg"} would match various cities ending
+#' in "burg".
+#' 
+#' In CQL, the order of operations can be controlled using parantheses. In XML,
+#' parantheses work, but have no practical effect.
+#' 
+#' Note that comparisons never match missing values, so \code{!(col == "a")} does
+#' not return rows where \code{col} is \code{NA}. Add \code{| is.na(col)} to do
+#' that.
+#'
+#' To construct more complex queries, you can use the \code{filter} argument
+#' to pass raw CQL or XML directly. Also note that you can switch between
+#' CQL and XML queries using \code{options(ffm_query_language = "xml")}.
+#' See also \code{\link{wfs_filter}}.
+#' 
+#' @details
+#' Queries passed to \code{...} can be combined using \code{&} and \code{|},
+#' grouped with parentheses and negated with \code{!}. Use \code{is.na(col)}
+#' to test for NULL values. Multiple queries are joined with AND. Note that
+#' comparisons never match NULL values, so \code{!(col == "a")} does not
+#' return rows where \code{col} is NULL. Add \code{| is.na(col)} for that.
+#'
 #' @returns A CQL query or an XML query depending on the \code{lang} argument.
 #'
 #' @export
 #'
 #' @examples
-#' # CQL and XML support mostly the same things
-#' wfs_filter(ags %LIKE% "05%", lang = "cql")
-#' wfs_filter(ags %LIKE% "05%", lang = "xml")
+#' # CQL and XML support mostly the same things.
+#' wfs_filter(ags %LIKE% "05*", lang = "cql")
+#' wfs_filter(ags %LIKE% "05*", lang = "xml")
 #'
 #' bbox <- c(xmin = 5, ymin = 50, xmax = 7, ymax = 52)
 #' wfs_filter(bbox = bbox, lang = "cql")
 #' wfs_filter(bbox = bbox, lang = "xml")
 #'
-#' # Using `filter`, more complex queries can be built
-#' wfs_filter(ars %LIKE% "%0", filter = "regierungs NOT IS NULL")
+#' # Using `filter`, more complex queries can be built.
+#' wfs_filter(ars %LIKE% "*0", filter = "regierungs IS NOT NULL")
+#'
+#' # Negation, NULL tests and logical operators are supported.
+#' wfs_filter(!(gen %LIKE% "Xanten"), !is.na(kreis))
+#' wfs_filter((sn_l == 5 | sn_l == 6) & is.na(kreis))
+#' 
+#' # In CQL, the order of operations can be specified using parantheses.
+#' wfs_filter((ags %LIKE% "05*" | ags %LIKE% "06*") & is.na(kreis), lang = "cql")
 #'
 #' wfs_filter(
 #'   filter = "<fes:Not>
@@ -92,10 +148,43 @@ wfs_filter <- function(...,
 }
 
 
-parse_pseudo_query <- function(quo) {
-  env <- rlang::quo_get_env(quo)
-  expr <- rlang::quo_get_expr(quo)
+parse_quo <- function(quo) {
+  parse_filter_expr(rlang::quo_get_expr(quo), rlang::quo_get_env(quo))
+}
 
+
+parse_filter_expr <- function(expr, env) {
+  if (rlang::is_call(expr, "(", n = 1)) {
+    return(list(type = "paren", x = parse_filter_expr(expr[[2]], env)))
+  }
+
+  if (rlang::is_call(expr, "!", n = 1)) {
+    return(list(type = "not", x = parse_filter_expr(expr[[2]], env)))
+  }
+
+  if (rlang::is_call(expr, c("&", "|"), n = 2)) {
+    return(list(
+      type = if (rlang::call_name(expr) == "&") "and" else "or",
+      x = parse_filter_expr(expr[[2]], env),
+      y = parse_filter_expr(expr[[3]], env)
+    ))
+  }
+
+  if (rlang::is_call(expr, "is.na")) {
+    if (length(expr) != 2 || !rlang::is_symbol(expr[[2]])) {
+      cli::cli_abort(paste(
+        "`is.na()` in filter queries must be called on the name of a",
+        "single column in the output."
+      ))
+    }
+    return(list(type = "null", lhs = rlang::as_label(expr[[2]])))
+  }
+
+  c(list(type = "cmp", expr = expr), parse_pseudo_query(expr, env))
+}
+
+
+parse_pseudo_query <- function(expr, env) {
   if (!rlang::is_call(expr, n = 2)) {
     cli::cli_abort(c(
       "Invalid filter query provided.",
@@ -115,10 +204,7 @@ parse_pseudo_query <- function(quo) {
 
   operator <- rlang::as_label(expr[[1]])
   lhs <- rlang::as_label(expr[[2]])
-  rhs <- expr[[3]]
-  rhs <- rlang::eval_bare(rhs, env = env)
-
-
+  rhs <- rlang::eval_bare(expr[[3]], env = env)
 
   list(lhs = lhs, rhs = rhs, operator = operator)
 }
@@ -130,6 +216,10 @@ default_query_lang <- function() {
 
 
 get_lang_from_filter <- function(filter) {
+  if (is.null(filter)) {
+    return(NULL)
+  }
+
   cls <- class(filter)
   if (grepl("(cql|xml)_filter", cls)) {
     return(strsplit(cls, "_")[[1]][1])
