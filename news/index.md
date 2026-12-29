@@ -15,6 +15,8 @@
 - `%in%` now works on length-1 vectors in CQL.
 - [`wfs_filter()`](https://jslth.github.io/ffm/reference/wfs_filter.md)
   now detects the language of filter inputs automatically.
+- Added pre-checks to polygon filters and increased GML version of input
+  polygons to prevent cryptic errors downstream.
 - XML filters can now be provided using `filter`. Previously, XML
   filters were stacked in
   [`wfs_filter()`](https://jslth.github.io/ffm/reference/wfs_filter.md)

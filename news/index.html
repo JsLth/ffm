@@ -64,6 +64,7 @@
 <code>%in%</code> now works on length-1 vectors in CQL.</li>
 <li>
 <code><a href="../reference/wfs_filter.html">wfs_filter()</a></code> now detects the language of filter inputs automatically.</li>
+<li>Added pre-checks to polygon filters and increased GML version of input polygons to prevent cryptic errors downstream.</li>
 <li>XML filters can now be provided using <code>filter</code>. Previously, XML filters were stacked in <code><a href="../reference/wfs_filter.html">wfs_filter()</a></code> corrupting them in the final query.</li>
 <li>HTML errors are now correctly wrapped. They can occur when a query cannot be processed.</li>
 </ul></div>

@@ -90,11 +90,6 @@ bkg_wcs(
   subset = "E(548282,552280)",
   subset = "N(5800943,5804942)"
 )
-#> class       : SpatRaster
-#> size        : 20, 20, 1  (nrow, ncol, nlyr)
-#> resolution  : 200, 200  (x, y)
-#> extent      : 548300, 552300, 5800900, 5804900  (xmin, xmax, ymin, ymax)
-#> coord. ref. : ETRS89 / UTM zone 32N (EPSG:25832)
-#> source      : file1f0b17d3408
-#> name        : file1f0b17d3408
+#> Error in httr2::req_perform(req, path = tempf): HTTP 503 Service Unavailable.
+#> ERROR_TRANSPORT_PROBLEM
 ```
