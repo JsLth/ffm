@@ -261,4 +261,6 @@ test_that("language detection works", {
     wfs_filter(filter = "aussprache IS NOT NULL", lang = "xml"),
     "is a filter of type cql"
   )
+
+  expect_error(wfs_filter(filter = 1), "expected to be a single character")
 })
