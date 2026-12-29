@@ -53,31 +53,12 @@ bkg_admin_highres(
 
 - ...:
 
-  Used to construct CQL filters. Dot arguments accept an R-like syntax
-  that is converted to CQL queries internally. These queries basically
+  Used to construct filters. Dot arguments accept an R-like syntax that
+  is converted to CQL or XML queries internally. These queries basically
   consist of a property name on the left, an aribtrary vector on the
   right, and an operator that links both sides. If multiple queries are
-  provided, they will be chained with `AND`. The following operators and
-  their respective equivalents in CQL and XML are supported:
-
-  |           |         |                                  |
-  |-----------|---------|----------------------------------|
-  | **R**     | **CQL** | **XML**                          |
-  | `==`      | `=`     | `PropertyIsEqualTo`              |
-  | `!=`      | `<>`    | `PropertyIsNotEqualTo`           |
-  | `<`       | `<`     | `PropertyIsLessThan`             |
-  | `>`       | `>`     | `PropertyIsGreaterThan`          |
-  | `>=`      | `>=`    | `PropertyIsGreaterThanOrEqualTo` |
-  | `<=`      | `<=`    | `PropertyIsLessThanOrEqualTo`    |
-  | `%LIKE%`  | `LIKE`  | `PropertyIsLike`                 |
-  | `%ILIKE%` | `ILIKE` |                                  |
-  | `%in%`    | `IN`    | `PropertyIsEqualTo` and `Or`     |
-
-  To construct more complex queries, you can use the `filter` argument
-  to pass CQL queries directly. Also note that you can switch between
-  CQL and XML queries using `options(ffm_query_language = "xml")`. See
-  also
-  [`wfs_filter`](https://jslth.github.io/ffm/reference/wfs_filter.md).
+  provided, they will be chained with `AND`. For a list of supported
+  operators, see section 'Operators'.
 
 - level:
 
@@ -349,6 +330,42 @@ to construct XML queries. You can control whether to send GET or POST
 requests by setting `options(ffm_query_language = "xml")` or
 `options(ffm_query_language = "cql")`.
 
+## Operators
+
+The following operators and their respective equivalents in CQL and XML
+are supported:
+
+|  |  |  |
+|----|----|----|
+| **R** | **CQL** | **XML** |
+| `==` | `=` | `PropertyIsEqualTo` |
+| `!=` | `<>` | `PropertyIsNotEqualTo` |
+| `<` | `<` | `PropertyIsLessThan` |
+| `>` | `>` | `PropertyIsGreaterThan` |
+| `>=` | `>=` | `PropertyIsGreaterThanOrEqualTo` |
+| `<=` | `<=` | `PropertyIsLessThanOrEqualTo` |
+| `%LIKE%` | `LIKE` | `PropertyIsLike` |
+| `%ILIKE%` | `ILIKE` |  |
+| `%in%` | `IN` | `PropertyIsEqualTo` and `Or` |
+| [`is.na()`](https://rdrr.io/r/base/NA.html) | `IS NULL` | `PropertyIsNull` |
+| `!` | `NOT` | `Not` |
+| `&` | `AND` | `And` |
+| `|` | `OR` | `Or` |
+
+Queries using `%LIKE%` or `%ILIKE%` can use `*` or `%` as wildcards. For
+example, `"*burg"` would match various cities ending in "burg".
+
+In CQL, the order of operations can be controlled using parantheses. In
+XML, parantheses work, but have no practical effect.
+
+Note that comparisons never match missing values, so `!(col == "a")`
+does not return rows where `col` is `NA`. Add `| is.na(col)` to do that.
+
+To construct more complex queries, you can use the `filter` argument to
+pass raw CQL or XML directly. Also note that you can switch between CQL
+and XML queries using `options(ffm_query_language = "xml")`. See also
+[`wfs_filter`](https://jslth.github.io/ffm/reference/wfs_filter.md).
+
 ## See also
 
 [`vg250-ew`
@@ -377,24 +394,126 @@ Datasets:
 
 ``` r
 # You can use R-like operators to query the WFS
-bkg_admin(ags %LIKE% "05%") # districts in NRW
-#> Error in if (grepl("<|>", filter)) {    return("xml")}: argument is of length zero
+bkg_admin(ags %LIKE% "05*") # districts in NRW
+#> Simple feature collection with 53 features and 26 fields
+#> Geometry type: MULTIPOLYGON
+#> Dimension:     XY
+#> Bounding box:  xmin: 4031313 ymin: 3029642 xmax: 4283898 ymax: 3269981
+#> Projected CRS: ETRS89-extended / LAEA Europe
+#> # A tibble: 53 × 27
+#>    objid      beginn       ade    gf   bsg lkz   ars   ags   sdv_ars gen   bez  
+#>    <chr>      <date>     <int> <int> <int> <chr> <chr> <chr> <chr>   <chr> <chr>
+#>  1 DEBKGVG20… 2025-01-03     4     4     1 NW    05111 05111 051110… Düss… Krei…
+#>  2 DEBKGVG20… 2025-01-03     4     4     1 NW    05112 05112 051120… Duis… Krei…
+#>  3 DEBKGVG20… 2025-01-03     4     4     1 NW    05113 05113 051130… Essen Krei…
+#>  4 DEBKGVG20… 2025-01-03     4     4     1 NW    05114 05114 051140… Kref… Krei…
+#>  5 DEBKGVG20… 2020-03-09     4     4     1 NW    05116 05116 051160… Mönc… Krei…
+#>  6 DEBKGVG20… 2025-01-03     4     4     1 NW    05117 05117 051170… Mülh… Krei…
+#>  7 DEBKGVG20… 2025-01-03     4     4     1 NW    05119 05119 051190… Ober… Krei…
+#>  8 DEBKGVG20… 2025-01-03     4     4     1 NW    05120 05120 051200… Rems… Krei…
+#>  9 DEBKGVG20… 2020-11-17     4     4     1 NW    05122 05122 051220… Soli… Krei…
+#> 10 DEBKGVG20… 2025-04-11     4     4     1 NW    05124 05124 051240… Wupp… Krei…
+#> # ℹ 43 more rows
+#> # ℹ 16 more variables: ibz <int>, bem <chr>, nbd <chr>, sn_l <chr>, sn_r <chr>,
+#> #   sn_k <chr>, sn_v1 <chr>, sn_v2 <chr>, sn_g <chr>, fk_s3 <chr>, nuts <chr>,
+#> #   ars_0 <chr>, ags_0 <chr>, wsk <date>, dlm_id <chr>,
+#> #   geometry <MULTIPOLYGON [m]>
 bkg_admin(sn_l == "05") # does the same thing
-#> Error in if (grepl("<|>", filter)) {    return("xml")}: argument is of length zero
+#> Simple feature collection with 53 features and 26 fields
+#> Geometry type: MULTIPOLYGON
+#> Dimension:     XY
+#> Bounding box:  xmin: 4031313 ymin: 3029642 xmax: 4283898 ymax: 3269981
+#> Projected CRS: ETRS89-extended / LAEA Europe
+#> # A tibble: 53 × 27
+#>    objid      beginn       ade    gf   bsg lkz   ars   ags   sdv_ars gen   bez  
+#>    <chr>      <date>     <int> <int> <int> <chr> <chr> <chr> <chr>   <chr> <chr>
+#>  1 DEBKGVG20… 2025-01-03     4     4     1 NW    05111 05111 051110… Düss… Krei…
+#>  2 DEBKGVG20… 2025-01-03     4     4     1 NW    05112 05112 051120… Duis… Krei…
+#>  3 DEBKGVG20… 2025-01-03     4     4     1 NW    05113 05113 051130… Essen Krei…
+#>  4 DEBKGVG20… 2025-01-03     4     4     1 NW    05114 05114 051140… Kref… Krei…
+#>  5 DEBKGVG20… 2020-03-09     4     4     1 NW    05116 05116 051160… Mönc… Krei…
+#>  6 DEBKGVG20… 2025-01-03     4     4     1 NW    05117 05117 051170… Mülh… Krei…
+#>  7 DEBKGVG20… 2025-01-03     4     4     1 NW    05119 05119 051190… Ober… Krei…
+#>  8 DEBKGVG20… 2025-01-03     4     4     1 NW    05120 05120 051200… Rems… Krei…
+#>  9 DEBKGVG20… 2020-11-17     4     4     1 NW    05122 05122 051220… Soli… Krei…
+#> 10 DEBKGVG20… 2025-04-11     4     4     1 NW    05124 05124 051240… Wupp… Krei…
+#> # ℹ 43 more rows
+#> # ℹ 16 more variables: ibz <int>, bem <chr>, nbd <chr>, sn_l <chr>, sn_r <chr>,
+#> #   sn_k <chr>, sn_v1 <chr>, sn_v2 <chr>, sn_g <chr>, fk_s3 <chr>, nuts <chr>,
+#> #   ars_0 <chr>, ags_0 <chr>, wsk <date>, dlm_id <chr>,
+#> #   geometry <MULTIPOLYGON [m]>
 bkg_admin(gen %LIKE% "Ber%") # districts starting with Ber*
-#> Error in if (grepl("<|>", filter)) {    return("xml")}: argument is of length zero
+#> Simple feature collection with 4 features and 26 fields
+#> Geometry type: MULTIPOLYGON
+#> Dimension:     XY
+#> Bounding box:  xmin: 4082950 ymin: 2710124 xmax: 4576603 ymax: 3290780
+#> Projected CRS: ETRS89-extended / LAEA Europe
+#> # A tibble: 4 × 27
+#>   objid beginn       ade    gf   bsg lkz   ars   ags   sdv_ars gen   bez     ibz
+#>   <chr> <date>     <int> <int> <int> <chr> <chr> <chr> <chr>   <chr> <chr> <int>
+#> 1 DEBK… 2025-04-11     4     4     1 HE    06431 06431 064310… Berg… Land…    43
+#> 2 DEBK… 2026-02-17     4     4     1 RP    07231 07231 072310… Bern… Land…    43
+#> 3 DEBK… 2021-12-13     4     4     1 BY    09172 09172 091720… Berc… Land…    43
+#> 4 DEBK… 2025-04-11     4     4     1 BE    11000 11000 110000… Berl… Krei…    40
+#> # ℹ 15 more variables: bem <chr>, nbd <chr>, sn_l <chr>, sn_r <chr>,
+#> #   sn_k <chr>, sn_v1 <chr>, sn_v2 <chr>, sn_g <chr>, fk_s3 <chr>, nuts <chr>,
+#> #   ars_0 <chr>, ags_0 <chr>, wsk <date>, dlm_id <chr>,
+#> #   geometry <MULTIPOLYGON [m]>
 
 # To query population and area, the key date must be December 31
 bkg_admin(ewz > 500000, key_date = "1231") # districts over 500k people
-#> Error in if (grepl("<|>", filter)) {    return("xml")}: argument is of length zero
+#> Simple feature collection with 21 features and 28 fields
+#> Geometry type: MULTIPOLYGON
+#> Dimension:     XY
+#> Bounding box:  xmin: 4037375 ymin: 2773147 xmax: 4598913 ymax: 3429696
+#> Projected CRS: ETRS89-extended / LAEA Europe
+#> # A tibble: 21 × 29
+#>    objid      beginn       ade    gf   bsg lkz   ars   ags   sdv_ars gen   bez  
+#>    <chr>      <date>     <int> <int> <int> <chr> <chr> <chr> <chr>   <chr> <chr>
+#>  1 DEBKGVG20… 2025-01-03     4     4     1 HH    02000 02000 020000… Hamb… Krei…
+#>  2 DEBKGVG20… 2025-01-03     4     4     1 NI    03241 03241 032410… Regi… Land…
+#>  3 DEBKGVG20… 2025-04-11     4     4     1 HB    04011 04011 040110… Brem… Krei…
+#>  4 DEBKGVG20… 2025-01-03     4     4     1 NW    05111 05111 051110… Düss… Krei…
+#>  5 DEBKGVG20… 2025-01-03     4     4     1 NW    05112 05112 051120… Duis… Krei…
+#>  6 DEBKGVG20… 2025-01-03     4     4     1 NW    05113 05113 051130… Essen Krei…
+#>  7 DEBKGVG20… 2026-02-17     4     4     1 NW    05315 05315 053150… Köln  Krei…
+#>  8 DEBKGVG20… 2025-04-11     4     4     1 NW    05334 05334 053340… Städ… Kreis
+#>  9 DEBKGVG20… 2025-04-11     4     4     1 NW    05382 05382 053820… Rhei… Kreis
+#> 10 DEBKGVG20… 2026-02-17     4     4     1 NW    05562 05562 055620… Reck… Kreis
+#> # ℹ 11 more rows
+#> # ℹ 18 more variables: ibz <int>, bem <chr>, nbd <chr>, sn_l <chr>, sn_r <chr>,
+#> #   sn_k <chr>, sn_v1 <chr>, sn_v2 <chr>, sn_g <chr>, fk_s3 <chr>, nuts <chr>,
+#> #   ars_0 <chr>, ags_0 <chr>, wsk <date>, ewz <int>, kfl <dbl>, dlm_id <chr>,
+#> #   geometry <MULTIPOLYGON [m]>
 bkg_admin(kfl <= 100, key_date = "1231") # districts with low land register area
-#> Error in if (grepl("<|>", filter)) {    return("xml")}: argument is of length zero
+#> Simple feature collection with 75 features and 28 fields
+#> Geometry type: MULTIPOLYGON
+#> Dimension:     XY
+#> Bounding box:  xmin: 4097402 ymin: 2719179 xmax: 4603283 ymax: 3531335
+#> Projected CRS: ETRS89-extended / LAEA Europe
+#> # A tibble: 75 × 29
+#>    objid      beginn       ade    gf   bsg lkz   ars   ags   sdv_ars gen   bez  
+#>    <chr>      <date>     <int> <int> <int> <chr> <chr> <chr> <chr>   <chr> <chr>
+#>  1 DEBKGVG20… 2022-12-19     4     4     1 SH    01001 01001 010010… Flen… Krei…
+#>  2 DEBKGVG20… 2025-04-11     4     4     1 SH    01004 01004 010040… Neum… Krei…
+#>  3 DEBKGVG20… 2025-01-03     4     4     1 NI    03401 03401 034010… Delm… Krei…
+#>  4 DEBKGVG20… 2025-01-03     4     4     1 HB    04012 04012 040120… Brem… Krei…
+#>  5 DEBKGVG20… 2025-01-03     4     4     1 NW    05117 05117 051170… Mülh… Krei…
+#>  6 DEBKGVG20… 2025-01-03     4     4     1 NW    05119 05119 051190… Ober… Krei…
+#>  7 DEBKGVG20… 2025-01-03     4     4     1 NW    05120 05120 051200… Rems… Krei…
+#>  8 DEBKGVG20… 2020-11-17     4     4     1 NW    05122 05122 051220… Soli… Krei…
+#>  9 DEBKGVG20… 2025-01-03     4     4     1 NW    05316 05316 053160… Leve… Krei…
+#> 10 DEBKGVG20… 2022-12-19     4     4     1 NW    05916 05916 059160… Herne Krei…
+#> # ℹ 65 more rows
+#> # ℹ 18 more variables: ibz <int>, bem <chr>, nbd <chr>, sn_l <chr>, sn_r <chr>,
+#> #   sn_k <chr>, sn_v1 <chr>, sn_v2 <chr>, sn_g <chr>, fk_s3 <chr>, nuts <chr>,
+#> #   ars_0 <chr>, ags_0 <chr>, wsk <date>, ewz <int>, kfl <dbl>, dlm_id <chr>,
+#> #   geometry <MULTIPOLYGON [m]>
 
 # Using `gf == 9`, you can exclude waterbodies like oceans
 states <- bkg_admin(scale = "5000", level = "lan", gf == 9)
-#> Error in if (grepl("<|>", filter)) {    return("xml")}: argument is of length zero
 plot(states$geometry)
-#> Error: object 'states' not found
+
 
 # Download historical data
 bkg_admin_archive(scale = "5000", level = "sta", year = "2021")
@@ -420,9 +539,27 @@ bkg_admin_archive(scale = "5000", level = "sta", year = "2021")
 # \donttest{
 # Download high-resolution data (takes a long time!)
 bkg_admin_highres(level = "lan")
-#> Error in httr2::req_perform(req, path = path): Failed to perform HTTP request.
-#> Caused by error in `curl::curl_fetch_disk()`:
-#> ! Failure when receiving data from the peer [daten.gdz.bkg.bund.de]:
-#> OpenSSL SSL_read: OpenSSL/3.5.5: error:0A000126:SSL routines::unexpected eof while reading, errno 0
+#> Simple feature collection with 26 features and 25 fields
+#> Geometry type: MULTIPOLYGON
+#> Dimension:     XY
+#> Bounding box:  xmin: 280375 ymin: 5235855 xmax: 921298 ymax: 6106245
+#> Projected CRS: ETRS89 / UTM zone 32N
+#> # A tibble: 26 × 26
+#>    OBJID   BEGINN                ADE    GF   BSG LKZ   ARS   AGS   SDV_ARS GEN  
+#>    <chr>   <dttm>              <int> <int> <int> <chr> <chr> <chr> <chr>   <chr>
+#>  1 DEBKGV… 2026-04-01 00:00:00     2     9     1 SH    01    01    010020… Schl…
+#>  2 DEBKGV… 2026-04-01 00:00:00     2     9     1 HH    02    02    020000… Hamb…
+#>  3 DEBKGV… 2026-04-01 00:00:00     2     9     1 NI    03    03    032410… Nied…
+#>  4 DEBKGV… 2026-04-01 00:00:00     2     9     1 HB    04    04    040110… Brem…
+#>  5 DEBKGV… 2026-04-01 00:00:00     2     9     1 NW    05    05    051110… Nord…
+#>  6 DEBKGV… 2026-04-01 00:00:00     2     9     1 HE    06    06    064140… Hess…
+#>  7 DEBKGV… 2026-04-01 00:00:00     2     9     1 RP    07    07    073150… Rhei…
+#>  8 DEBKGV… 2026-04-01 00:00:00     2     9     1 BW    08    08    081110… Bade…
+#>  9 DEBKGV… 2026-04-01 00:00:00     2     9     1 BY    09    09    091620… Baye…
+#> 10 DEBKGV… 2026-04-01 00:00:00     2     9     1 SL    10    10    100410… Saar…
+#> # ℹ 16 more rows
+#> # ℹ 16 more variables: BEZ <chr>, IBZ <int>, BEM <chr>, NBD <chr>, SN_L <chr>,
+#> #   SN_R <chr>, SN_K <chr>, SN_V1 <chr>, SN_V2 <chr>, SN_G <chr>, FK_S3 <chr>,
+#> #   NUTS <chr>, ARS_0 <chr>, AGS_0 <chr>, WSK <dttm>, geom <MULTIPOLYGON [m]>
 # }
 ```

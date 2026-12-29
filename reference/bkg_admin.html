@@ -116,16 +116,12 @@ high-resolution data going as low as 1:25,000 but allows no prefiltering.</p></l
 
 
 <dl><dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>Used to construct CQL filters. Dot arguments accept an R-like
-syntax that is converted to CQL queries internally. These queries basically
-consist of a property name on the left, an aribtrary vector on the right,
-and an operator that links both sides. If multiple queries are provided,
-they will be chained with <code>AND</code>. The following operators and their
-respective equivalents in CQL and XML are supported:</p>
-<table class="table table"><tr><td><strong>R</strong></td><td><strong>CQL</strong></td><td><strong>XML</strong></td></tr><tr><td><code>==</code></td><td><code>=</code></td><td><code>PropertyIsEqualTo</code></td></tr><tr><td><code>!=</code></td><td><code>&lt;&gt;</code></td><td><code>PropertyIsNotEqualTo</code></td></tr><tr><td><code>&lt;</code></td><td><code>&lt;</code></td><td><code>PropertyIsLessThan</code></td></tr><tr><td><code>&gt;</code></td><td><code>&gt;</code></td><td><code>PropertyIsGreaterThan</code></td></tr><tr><td><code>&gt;=</code></td><td><code>&gt;=</code></td><td><code>PropertyIsGreaterThanOrEqualTo</code></td></tr><tr><td><code>&lt;=</code></td><td><code>&lt;=</code></td><td><code>PropertyIsLessThanOrEqualTo</code></td></tr><tr><td><code>%LIKE%</code></td><td><code>LIKE</code></td><td><code>PropertyIsLike</code></td></tr><tr><td><code>%ILIKE%</code></td><td><code>ILIKE</code></td><td></td></tr><tr><td><code>%in%</code></td><td><code>IN</code></td><td><code>PropertyIsEqualTo</code> and <code>Or</code></td></tr></table><p>To construct more complex queries, you can use the <code>filter</code> argument
-to pass CQL queries directly. Also note that you can switch between
-CQL and XML queries using <code>options(ffm_query_language = "xml")</code>.
-See also <code><a href="wfs_filter.html">wfs_filter</a></code>.</p></dd>
+<dd><p>Used to construct filters. Dot arguments accept an R-like
+syntax that is converted to CQL or XML queries internally. These queries
+basically consist of a property name on the left, an aribtrary vector on the
+right, and an operator that links both sides. If multiple queries are provided,
+they will be chained with <code>AND</code>. For a list of supported operators, see
+section 'Operators'.</p></dd>
 
 
 <dt id="arg-level">level<a class="anchor" aria-label="anchor" href="#arg-level"></a></dt>
@@ -330,6 +326,25 @@ POST requests by setting <code>options(ffm_query_language = "xml")</code>
 or <code>options(ffm_query_language = "cql")</code>.</p>
     </div>
     <div class="section level2">
+    <h2 id="operators">Operators<a class="anchor" aria-label="anchor" href="#operators"></a></h2>
+
+
+<p>The following operators and their respective equivalents in CQL and
+XML are supported:</p>
+<table class="table table"><tr><td><strong>R</strong></td><td><strong>CQL</strong></td><td><strong>XML</strong></td></tr><tr><td><code>==</code></td><td><code>=</code></td><td><code>PropertyIsEqualTo</code></td></tr><tr><td><code>!=</code></td><td><code>&lt;&gt;</code></td><td><code>PropertyIsNotEqualTo</code></td></tr><tr><td><code>&lt;</code></td><td><code>&lt;</code></td><td><code>PropertyIsLessThan</code></td></tr><tr><td><code>&gt;</code></td><td><code>&gt;</code></td><td><code>PropertyIsGreaterThan</code></td></tr><tr><td><code>&gt;=</code></td><td><code>&gt;=</code></td><td><code>PropertyIsGreaterThanOrEqualTo</code></td></tr><tr><td><code>&lt;=</code></td><td><code>&lt;=</code></td><td><code>PropertyIsLessThanOrEqualTo</code></td></tr><tr><td><code>%LIKE%</code></td><td><code>LIKE</code></td><td><code>PropertyIsLike</code></td></tr><tr><td><code>%ILIKE%</code></td><td><code>ILIKE</code></td><td></td></tr><tr><td><code>%in%</code></td><td><code>IN</code></td><td><code>PropertyIsEqualTo</code> and <code>Or</code></td></tr><tr><td><code><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na()</a></code></td><td><code>IS NULL</code></td><td><code>PropertyIsNull</code></td></tr><tr><td><code>!</code></td><td><code>NOT</code></td><td><code>Not</code></td></tr><tr><td><code>&amp;</code></td><td><code>AND</code></td><td><code>And</code></td></tr><tr><td><code>|</code></td><td><code>OR</code></td><td><code>Or</code></td></tr></table><p>Queries using <code>%LIKE%</code> or <code>%ILIKE%</code> can use <code>*</code> or <code>%</code>
+as wildcards. For example, <code>"*burg"</code> would match various cities ending
+in "burg".</p>
+<p>In CQL, the order of operations can be controlled using parantheses. In XML,
+parantheses work, but have no practical effect.</p>
+<p>Note that comparisons never match missing values, so <code>!(col == "a")</code> does
+not return rows where <code>col</code> is <code>NA</code>. Add <code>| is.na(col)</code> to do
+that.</p>
+<p>To construct more complex queries, you can use the <code>filter</code> argument
+to pass raw CQL or XML directly. Also note that you can switch between
+CQL and XML queries using <code>options(ffm_query_language = "xml")</code>.
+See also <code><a href="wfs_filter.html">wfs_filter</a></code>.</p>
+    </div>
+    <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><a href="https://sgx.geodatenzentrum.de/web_public/gdz/dokumentation/deu/vg250.pdf" class="external-link"><code>vg250-ew</code> documentation</a></p>
 <p><a href="https://mis.bkg.bund.de/trefferanzeige?docuuid=4A9DCE2B-DCCA-4939-BA01-54364D11C46D" class="external-link"><code>vg250-ew</code> MIS record</a></p>
@@ -343,24 +358,126 @@ or <code>options(ffm_query_language = "cql")</code>.</p>
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># You can use R-like operators to query the WFS</span></span></span>
-<span class="r-in"><span><span class="fu">bkg_admin</span><span class="op">(</span><span class="va">ags</span> <span class="op">%LIKE%</span> <span class="st">"05%"</span><span class="op">)</span> <span class="co"># districts in NRW</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in if (grepl("&lt;|&gt;", filter)) {    return("xml")}:</span> argument is of length zero</span>
+<span class="r-in"><span><span class="fu">bkg_admin</span><span class="op">(</span><span class="va">ags</span> <span class="op">%LIKE%</span> <span class="st">"05*"</span><span class="op">)</span> <span class="co"># districts in NRW</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Simple feature collection with 53 features and 26 fields</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Geometry type: MULTIPOLYGON</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Dimension:     XY</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Bounding box:  xmin: 4031313 ymin: 3029642 xmax: 4283898 ymax: 3269981</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Projected CRS: ETRS89-extended / LAEA Europe</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 53 × 27</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    objid      beginn       ade    gf   bsg lkz   ars   ags   sdv_ars gen   bez  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> DEBKGVG20… 2025-01-03     4     4     1 NW    05111 05111 051110… Düss… Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> DEBKGVG20… 2025-01-03     4     4     1 NW    05112 05112 051120… Duis… Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> DEBKGVG20… 2025-01-03     4     4     1 NW    05113 05113 051130… Essen Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> DEBKGVG20… 2025-01-03     4     4     1 NW    05114 05114 051140… Kref… Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> DEBKGVG20… 2020-03-09     4     4     1 NW    05116 05116 051160… Mönc… Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> DEBKGVG20… 2025-01-03     4     4     1 NW    05117 05117 051170… Mülh… Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> DEBKGVG20… 2025-01-03     4     4     1 NW    05119 05119 051190… Ober… Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> DEBKGVG20… 2025-01-03     4     4     1 NW    05120 05120 051200… Rems… Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> DEBKGVG20… 2020-11-17     4     4     1 NW    05122 05122 051220… Soli… Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> DEBKGVG20… 2025-04-11     4     4     1 NW    05124 05124 051240… Wupp… Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 43 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 16 more variables: ibz &lt;int&gt;, bem &lt;chr&gt;, nbd &lt;chr&gt;, sn_l &lt;chr&gt;, sn_r &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   sn_k &lt;chr&gt;, sn_v1 &lt;chr&gt;, sn_v2 &lt;chr&gt;, sn_g &lt;chr&gt;, fk_s3 &lt;chr&gt;, nuts &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   ars_0 &lt;chr&gt;, ags_0 &lt;chr&gt;, wsk &lt;date&gt;, dlm_id &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   geometry &lt;MULTIPOLYGON [m]&gt;</span></span>
 <span class="r-in"><span><span class="fu">bkg_admin</span><span class="op">(</span><span class="va">sn_l</span> <span class="op">==</span> <span class="st">"05"</span><span class="op">)</span> <span class="co"># does the same thing</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in if (grepl("&lt;|&gt;", filter)) {    return("xml")}:</span> argument is of length zero</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Simple feature collection with 53 features and 26 fields</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Geometry type: MULTIPOLYGON</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Dimension:     XY</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Bounding box:  xmin: 4031313 ymin: 3029642 xmax: 4283898 ymax: 3269981</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Projected CRS: ETRS89-extended / LAEA Europe</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 53 × 27</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    objid      beginn       ade    gf   bsg lkz   ars   ags   sdv_ars gen   bez  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> DEBKGVG20… 2025-01-03     4     4     1 NW    05111 05111 051110… Düss… Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> DEBKGVG20… 2025-01-03     4     4     1 NW    05112 05112 051120… Duis… Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> DEBKGVG20… 2025-01-03     4     4     1 NW    05113 05113 051130… Essen Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> DEBKGVG20… 2025-01-03     4     4     1 NW    05114 05114 051140… Kref… Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> DEBKGVG20… 2020-03-09     4     4     1 NW    05116 05116 051160… Mönc… Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> DEBKGVG20… 2025-01-03     4     4     1 NW    05117 05117 051170… Mülh… Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> DEBKGVG20… 2025-01-03     4     4     1 NW    05119 05119 051190… Ober… Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> DEBKGVG20… 2025-01-03     4     4     1 NW    05120 05120 051200… Rems… Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> DEBKGVG20… 2020-11-17     4     4     1 NW    05122 05122 051220… Soli… Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> DEBKGVG20… 2025-04-11     4     4     1 NW    05124 05124 051240… Wupp… Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 43 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 16 more variables: ibz &lt;int&gt;, bem &lt;chr&gt;, nbd &lt;chr&gt;, sn_l &lt;chr&gt;, sn_r &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   sn_k &lt;chr&gt;, sn_v1 &lt;chr&gt;, sn_v2 &lt;chr&gt;, sn_g &lt;chr&gt;, fk_s3 &lt;chr&gt;, nuts &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   ars_0 &lt;chr&gt;, ags_0 &lt;chr&gt;, wsk &lt;date&gt;, dlm_id &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   geometry &lt;MULTIPOLYGON [m]&gt;</span></span>
 <span class="r-in"><span><span class="fu">bkg_admin</span><span class="op">(</span><span class="va">gen</span> <span class="op">%LIKE%</span> <span class="st">"Ber%"</span><span class="op">)</span> <span class="co"># districts starting with Ber*</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in if (grepl("&lt;|&gt;", filter)) {    return("xml")}:</span> argument is of length zero</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Simple feature collection with 4 features and 26 fields</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Geometry type: MULTIPOLYGON</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Dimension:     XY</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Bounding box:  xmin: 4082950 ymin: 2710124 xmax: 4576603 ymax: 3290780</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Projected CRS: ETRS89-extended / LAEA Europe</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 4 × 27</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   objid beginn       ade    gf   bsg lkz   ars   ags   sdv_ars gen   bez     ibz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> DEBK… 2025-04-11     4     4     1 HE    06431 06431 064310… Berg… Land…    43</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> DEBK… 2026-02-17     4     4     1 RP    07231 07231 072310… Bern… Land…    43</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> DEBK… 2021-12-13     4     4     1 BY    09172 09172 091720… Berc… Land…    43</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span> DEBK… 2025-04-11     4     4     1 BE    11000 11000 110000… Berl… Krei…    40</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 15 more variables: bem &lt;chr&gt;, nbd &lt;chr&gt;, sn_l &lt;chr&gt;, sn_r &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   sn_k &lt;chr&gt;, sn_v1 &lt;chr&gt;, sn_v2 &lt;chr&gt;, sn_g &lt;chr&gt;, fk_s3 &lt;chr&gt;, nuts &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   ars_0 &lt;chr&gt;, ags_0 &lt;chr&gt;, wsk &lt;date&gt;, dlm_id &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   geometry &lt;MULTIPOLYGON [m]&gt;</span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># To query population and area, the key date must be December 31</span></span></span>
 <span class="r-in"><span><span class="fu">bkg_admin</span><span class="op">(</span><span class="va">ewz</span> <span class="op">&gt;</span> <span class="fl">500000</span>, key_date <span class="op">=</span> <span class="st">"1231"</span><span class="op">)</span> <span class="co"># districts over 500k people</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in if (grepl("&lt;|&gt;", filter)) {    return("xml")}:</span> argument is of length zero</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Simple feature collection with 21 features and 28 fields</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Geometry type: MULTIPOLYGON</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Dimension:     XY</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Bounding box:  xmin: 4037375 ymin: 2773147 xmax: 4598913 ymax: 3429696</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Projected CRS: ETRS89-extended / LAEA Europe</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 21 × 29</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    objid      beginn       ade    gf   bsg lkz   ars   ags   sdv_ars gen   bez  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> DEBKGVG20… 2025-01-03     4     4     1 HH    02000 02000 020000… Hamb… Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> DEBKGVG20… 2025-01-03     4     4     1 NI    03241 03241 032410… Regi… Land…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> DEBKGVG20… 2025-04-11     4     4     1 HB    04011 04011 040110… Brem… Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> DEBKGVG20… 2025-01-03     4     4     1 NW    05111 05111 051110… Düss… Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> DEBKGVG20… 2025-01-03     4     4     1 NW    05112 05112 051120… Duis… Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> DEBKGVG20… 2025-01-03     4     4     1 NW    05113 05113 051130… Essen Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> DEBKGVG20… 2026-02-17     4     4     1 NW    05315 05315 053150… Köln  Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> DEBKGVG20… 2025-04-11     4     4     1 NW    05334 05334 053340… Städ… Kreis</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> DEBKGVG20… 2025-04-11     4     4     1 NW    05382 05382 053820… Rhei… Kreis</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> DEBKGVG20… 2026-02-17     4     4     1 NW    05562 05562 055620… Reck… Kreis</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 11 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 18 more variables: ibz &lt;int&gt;, bem &lt;chr&gt;, nbd &lt;chr&gt;, sn_l &lt;chr&gt;, sn_r &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   sn_k &lt;chr&gt;, sn_v1 &lt;chr&gt;, sn_v2 &lt;chr&gt;, sn_g &lt;chr&gt;, fk_s3 &lt;chr&gt;, nuts &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   ars_0 &lt;chr&gt;, ags_0 &lt;chr&gt;, wsk &lt;date&gt;, ewz &lt;int&gt;, kfl &lt;dbl&gt;, dlm_id &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   geometry &lt;MULTIPOLYGON [m]&gt;</span></span>
 <span class="r-in"><span><span class="fu">bkg_admin</span><span class="op">(</span><span class="va">kfl</span> <span class="op">&lt;=</span> <span class="fl">100</span>, key_date <span class="op">=</span> <span class="st">"1231"</span><span class="op">)</span> <span class="co"># districts with low land register area</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in if (grepl("&lt;|&gt;", filter)) {    return("xml")}:</span> argument is of length zero</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Simple feature collection with 75 features and 28 fields</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Geometry type: MULTIPOLYGON</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Dimension:     XY</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Bounding box:  xmin: 4097402 ymin: 2719179 xmax: 4603283 ymax: 3531335</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Projected CRS: ETRS89-extended / LAEA Europe</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 75 × 29</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    objid      beginn       ade    gf   bsg lkz   ars   ags   sdv_ars gen   bez  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> DEBKGVG20… 2022-12-19     4     4     1 SH    01001 01001 010010… Flen… Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> DEBKGVG20… 2025-04-11     4     4     1 SH    01004 01004 010040… Neum… Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> DEBKGVG20… 2025-01-03     4     4     1 NI    03401 03401 034010… Delm… Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> DEBKGVG20… 2025-01-03     4     4     1 HB    04012 04012 040120… Brem… Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> DEBKGVG20… 2025-01-03     4     4     1 NW    05117 05117 051170… Mülh… Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> DEBKGVG20… 2025-01-03     4     4     1 NW    05119 05119 051190… Ober… Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> DEBKGVG20… 2025-01-03     4     4     1 NW    05120 05120 051200… Rems… Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> DEBKGVG20… 2020-11-17     4     4     1 NW    05122 05122 051220… Soli… Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> DEBKGVG20… 2025-01-03     4     4     1 NW    05316 05316 053160… Leve… Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> DEBKGVG20… 2022-12-19     4     4     1 NW    05916 05916 059160… Herne Krei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 65 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 18 more variables: ibz &lt;int&gt;, bem &lt;chr&gt;, nbd &lt;chr&gt;, sn_l &lt;chr&gt;, sn_r &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   sn_k &lt;chr&gt;, sn_v1 &lt;chr&gt;, sn_v2 &lt;chr&gt;, sn_g &lt;chr&gt;, fk_s3 &lt;chr&gt;, nuts &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   ars_0 &lt;chr&gt;, ags_0 &lt;chr&gt;, wsk &lt;date&gt;, ewz &lt;int&gt;, kfl &lt;dbl&gt;, dlm_id &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   geometry &lt;MULTIPOLYGON [m]&gt;</span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Using `gf == 9`, you can exclude waterbodies like oceans</span></span></span>
 <span class="r-in"><span><span class="va">states</span> <span class="op">&lt;-</span> <span class="fu">bkg_admin</span><span class="op">(</span>scale <span class="op">=</span> <span class="st">"5000"</span>, level <span class="op">=</span> <span class="st">"lan"</span>, <span class="va">gf</span> <span class="op">==</span> <span class="fl">9</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in if (grepl("&lt;|&gt;", filter)) {    return("xml")}:</span> argument is of length zero</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">states</span><span class="op">$</span><span class="va">geometry</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error:</span> object 'states' not found</span>
+<span class="r-plt img"><img src="bkg_admin-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Download historical data</span></span></span>
 <span class="r-in"><span><span class="fu">bkg_admin_archive</span><span class="op">(</span>scale <span class="op">=</span> <span class="st">"5000"</span>, level <span class="op">=</span> <span class="st">"sta"</span>, year <span class="op">=</span> <span class="st">"2021"</span><span class="op">)</span></span></span>
@@ -386,10 +503,28 @@ or <code>options(ffm_query_language = "cql")</code>.</p>
 <span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span><span class="co"># Download high-resolution data (takes a long time!)</span></span></span>
 <span class="r-in"><span><span class="fu">bkg_admin_highres</span><span class="op">(</span>level <span class="op">=</span> <span class="st">"lan"</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in httr2::req_perform(req, path = path):</span> Failed to perform HTTP request.</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span style="font-weight: bold;">Caused by error in `curl::curl_fetch_disk()`:</span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">!</span> Failure when receiving data from the peer [daten.gdz.bkg.bund.de]:</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> OpenSSL SSL_read: OpenSSL/3.5.5: error:0A000126:SSL routines::unexpected eof while reading, errno 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Simple feature collection with 26 features and 25 fields</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Geometry type: MULTIPOLYGON</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Dimension:     XY</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Bounding box:  xmin: 280375 ymin: 5235855 xmax: 921298 ymax: 6106245</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Projected CRS: ETRS89 / UTM zone 32N</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 26 × 26</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    OBJID   BEGINN                ADE    GF   BSG LKZ   ARS   AGS   SDV_ARS GEN  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> DEBKGV… 2026-04-01 <span style="color: #949494;">00:00:00</span>     2     9     1 SH    01    01    010020… Schl…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> DEBKGV… 2026-04-01 <span style="color: #949494;">00:00:00</span>     2     9     1 HH    02    02    020000… Hamb…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> DEBKGV… 2026-04-01 <span style="color: #949494;">00:00:00</span>     2     9     1 NI    03    03    032410… Nied…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> DEBKGV… 2026-04-01 <span style="color: #949494;">00:00:00</span>     2     9     1 HB    04    04    040110… Brem…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> DEBKGV… 2026-04-01 <span style="color: #949494;">00:00:00</span>     2     9     1 NW    05    05    051110… Nord…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> DEBKGV… 2026-04-01 <span style="color: #949494;">00:00:00</span>     2     9     1 HE    06    06    064140… Hess…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> DEBKGV… 2026-04-01 <span style="color: #949494;">00:00:00</span>     2     9     1 RP    07    07    073150… Rhei…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> DEBKGV… 2026-04-01 <span style="color: #949494;">00:00:00</span>     2     9     1 BW    08    08    081110… Bade…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> DEBKGV… 2026-04-01 <span style="color: #949494;">00:00:00</span>     2     9     1 BY    09    09    091620… Baye…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> DEBKGV… 2026-04-01 <span style="color: #949494;">00:00:00</span>     2     9     1 SL    10    10    100410… Saar…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 16 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 16 more variables: BEZ &lt;chr&gt;, IBZ &lt;int&gt;, BEM &lt;chr&gt;, NBD &lt;chr&gt;, SN_L &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   SN_R &lt;chr&gt;, SN_K &lt;chr&gt;, SN_V1 &lt;chr&gt;, SN_V2 &lt;chr&gt;, SN_G &lt;chr&gt;, FK_S3 &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   NUTS &lt;chr&gt;, ARS_0 &lt;chr&gt;, AGS_0 &lt;chr&gt;, WSK &lt;dttm&gt;, geom &lt;MULTIPOLYGON [m]&gt;</span></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

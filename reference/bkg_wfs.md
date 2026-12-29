@@ -157,5 +157,18 @@ bkg_wfs(
   properties = "gen",
   filter = wfs_filter(sn_l == 10)
 )[-1]
-#> Error in if (grepl("<|>", filter)) {    return("xml")}: argument is of length zero
+#> Simple feature collection with 6 features and 1 field
+#> Geometry type: MULTIPOLYGON
+#> Dimension:     XY
+#> Bounding box:  xmin: 4057338 ymin: 2892729 xmax: 4132336 ymax: 2951744
+#> Projected CRS: ETRS89-extended / LAEA Europe
+#> # A tibble: 6 × 2
+#>   gen                                                                   geometry
+#>   <chr>                                                       <MULTIPOLYGON [m]>
+#> 1 Regionalverband Saarbrücken (((4090660 2904942, 4092223 2901447, 4091999 2900…
+#> 2 Merzig-Wadern               (((4078929 2926191, 4077635 2927692, 4074266 2926…
+#> 3 Neunkirchen                 (((4111255 2917867, 4109992 2917974, 4109230 2919…
+#> 4 Saarlouis                   (((4098717 2933513, 4101455 2934901, 4101490 2932…
+#> 5 Saarpfalz-Kreis             (((4122248 2915965, 4120329 2917230, 4120301 2920…
+#> 6 St. Wendel                  (((4105098 2950381, 4106357 2951744, 4108456 2950…
 ```

@@ -47,31 +47,12 @@ bkg_dlm(
 
 - ...:
 
-  Used to construct CQL filters. Dot arguments accept an R-like syntax
-  that is converted to CQL queries internally. These queries basically
+  Used to construct filters. Dot arguments accept an R-like syntax that
+  is converted to CQL or XML queries internally. These queries basically
   consist of a property name on the left, an aribtrary vector on the
   right, and an operator that links both sides. If multiple queries are
-  provided, they will be chained with `AND`. The following operators and
-  their respective equivalents in CQL and XML are supported:
-
-  |           |         |                                  |
-  |-----------|---------|----------------------------------|
-  | **R**     | **CQL** | **XML**                          |
-  | `==`      | `=`     | `PropertyIsEqualTo`              |
-  | `!=`      | `<>`    | `PropertyIsNotEqualTo`           |
-  | `<`       | `<`     | `PropertyIsLessThan`             |
-  | `>`       | `>`     | `PropertyIsGreaterThan`          |
-  | `>=`      | `>=`    | `PropertyIsGreaterThanOrEqualTo` |
-  | `<=`      | `<=`    | `PropertyIsLessThanOrEqualTo`    |
-  | `%LIKE%`  | `LIKE`  | `PropertyIsLike`                 |
-  | `%ILIKE%` | `ILIKE` |                                  |
-  | `%in%`    | `IN`    | `PropertyIsEqualTo` and `Or`     |
-
-  To construct more complex queries, you can use the `filter` argument
-  to pass CQL queries directly. Also note that you can switch between
-  CQL and XML queries using `options(ffm_query_language = "xml")`. See
-  also
-  [`wfs_filter`](https://jslth.github.io/ffm/reference/wfs_filter.md).
+  provided, they will be chained with `AND`. For a list of supported
+  operators, see section 'Operators'.
 
 - shape:
 
@@ -159,6 +140,42 @@ include:
 
 - `objid_z`: Object type of the composite object (ZUSO)
 
+## Operators
+
+The following operators and their respective equivalents in CQL and XML
+are supported:
+
+|  |  |  |
+|----|----|----|
+| **R** | **CQL** | **XML** |
+| `==` | `=` | `PropertyIsEqualTo` |
+| `!=` | `<>` | `PropertyIsNotEqualTo` |
+| `<` | `<` | `PropertyIsLessThan` |
+| `>` | `>` | `PropertyIsGreaterThan` |
+| `>=` | `>=` | `PropertyIsGreaterThanOrEqualTo` |
+| `<=` | `<=` | `PropertyIsLessThanOrEqualTo` |
+| `%LIKE%` | `LIKE` | `PropertyIsLike` |
+| `%ILIKE%` | `ILIKE` |  |
+| `%in%` | `IN` | `PropertyIsEqualTo` and `Or` |
+| [`is.na()`](https://rdrr.io/r/base/NA.html) | `IS NULL` | `PropertyIsNull` |
+| `!` | `NOT` | `Not` |
+| `&` | `AND` | `And` |
+| `|` | `OR` | `Or` |
+
+Queries using `%LIKE%` or `%ILIKE%` can use `*` or `%` as wildcards. For
+example, `"*burg"` would match various cities ending in "burg".
+
+In CQL, the order of operations can be controlled using parantheses. In
+XML, parantheses work, but have no practical effect.
+
+Note that comparisons never match missing values, so `!(col == "a")`
+does not return rows where `col` is `NA`. Add `| is.na(col)` to do that.
+
+To construct more complex queries, you can use the `filter` argument to
+pass raw CQL or XML directly. Also note that you can switch between CQL
+and XML queries using `options(ffm_query_language = "xml")`. See also
+[`wfs_filter`](https://jslth.github.io/ffm/reference/wfs_filter.md).
+
 ## Query language
 
 By default, WFS requests use CQL (Contextual Query Language) queries for
@@ -186,20 +203,81 @@ lzg <- st_sfc(st_point(c(12.37475, 51.340333)), crs = 4326)
 lzg <- st_buffer(st_transform(lzg, 3035), dist = 10000, endCapStyle = "SQUARE")
 
 tracks <- bkg_dlm("Bahnstrecke", shape = "line", poly = lzg)
-#> Error in if (grepl("<|>", filter)) {    return("xml")}: argument is of length zero
 tracks
-#> Error: object 'tracks' not found
+#> Simple feature collection with 167 features and 19 fields
+#> Geometry type: MULTILINESTRING
+#> Dimension:     XY
+#> Bounding box:  xmin: 4473996 ymin: 3122064 xmax: 4502816 ymax: 3151592
+#> Projected CRS: ETRS89-extended / LAEA Europe
+#> # A tibble: 167 × 20
+#>    id    land  modellart objart objart_txt objid hdu_x beginn              ende 
+#>    <chr> <chr> <chr>     <chr>  <chr>      <chr> <int> <dttm>              <chr>
+#>  1 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
+#>  2 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     1 2025-12-31 08:00:00 NA   
+#>  3 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     1 2025-12-31 08:00:00 NA   
+#>  4 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     1 2025-12-31 08:00:00 NA   
+#>  5 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
+#>  6 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
+#>  7 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
+#>  8 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
+#>  9 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
+#> 10 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     1 2025-12-31 08:00:00 NA   
+#> # ℹ 157 more rows
+#> # ℹ 11 more variables: bkt <chr>, elk <chr>, gls <chr>, nam <chr>, nrb <chr>,
+#> #   spw <chr>, vkd <chr>, znm <chr>, zus <chr>, bemerkung <chr>,
+#> #   geometry <MULTILINESTRING [m]>
 
 plot(lzg)
-
 plot(tracks$geometry, add = TRUE)
-#> Error: object 'tracks' not found
+
 
 # Filter all tracks that are not rail cargo
 bkg_dlm("Bahnstrecke", shape = "line", poly = lzg, bkt == "1102")
-#> Error in if (grepl("<|>", filter)) {    return("xml")}: argument is of length zero
+#> Simple feature collection with 30 features and 19 fields
+#> Geometry type: MULTILINESTRING
+#> Dimension:     XY
+#> Bounding box:  xmin: 4476343 ymin: 3135590 xmax: 4491708 ymax: 3147484
+#> Projected CRS: ETRS89-extended / LAEA Europe
+#> # A tibble: 30 × 20
+#>    id    land  modellart objart objart_txt objid hdu_x beginn              ende 
+#>    <chr> <chr> <chr>     <chr>  <chr>      <chr> <int> <dttm>              <chr>
+#>  1 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
+#>  2 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     1 2025-12-31 08:00:00 NA   
+#>  3 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
+#>  4 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
+#>  5 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
+#>  6 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
+#>  7 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
+#>  8 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
+#>  9 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
+#> 10 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     1 2025-12-31 08:00:00 NA   
+#> # ℹ 20 more rows
+#> # ℹ 11 more variables: bkt <chr>, elk <chr>, gls <chr>, nam <chr>, nrb <chr>,
+#> #   spw <chr>, vkd <chr>, znm <chr>, zus <chr>, bemerkung <chr>,
+#> #   geometry <MULTILINESTRING [m]>
 
 # Directly providing the identifier is faster
 bkg_dlm("42014", shape = "line", poly = lzg)
-#> Error in if (grepl("<|>", filter)) {    return("xml")}: argument is of length zero
+#> Simple feature collection with 167 features and 19 fields
+#> Geometry type: MULTILINESTRING
+#> Dimension:     XY
+#> Bounding box:  xmin: 4473996 ymin: 3122064 xmax: 4502816 ymax: 3151592
+#> Projected CRS: ETRS89-extended / LAEA Europe
+#> # A tibble: 167 × 20
+#>    id    land  modellart objart objart_txt objid hdu_x beginn              ende 
+#>    <chr> <chr> <chr>     <chr>  <chr>      <chr> <int> <dttm>              <chr>
+#>  1 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
+#>  2 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     1 2025-12-31 08:00:00 NA   
+#>  3 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     1 2025-12-31 08:00:00 NA   
+#>  4 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     1 2025-12-31 08:00:00 NA   
+#>  5 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
+#>  6 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
+#>  7 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
+#>  8 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
+#>  9 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     0 2025-12-31 08:00:00 NA   
+#> 10 obja… DE    DLM250    42014  AX_Bahnst… DEBK…     1 2025-12-31 08:00:00 NA   
+#> # ℹ 157 more rows
+#> # ℹ 11 more variables: bkt <chr>, elk <chr>, gls <chr>, nam <chr>, nrb <chr>,
+#> #   spw <chr>, vkd <chr>, znm <chr>, zus <chr>, bemerkung <chr>,
+#> #   geometry <MULTILINESTRING [m]>
 ```

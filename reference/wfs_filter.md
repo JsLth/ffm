@@ -26,30 +26,12 @@ wfs_filter(
 
 - ...:
 
-  Used to construct CQL filters. Dot arguments accept an R-like syntax
-  that is converted to CQL queries internally. These queries basically
+  Used to construct filters. Dot arguments accept an R-like syntax that
+  is converted to CQL or XML queries internally. These queries basically
   consist of a property name on the left, an aribtrary vector on the
   right, and an operator that links both sides. If multiple queries are
-  provided, they will be chained with `AND`. The following operators and
-  their respective equivalents in CQL and XML are supported:
-
-  |           |         |                                  |
-  |-----------|---------|----------------------------------|
-  | **R**     | **CQL** | **XML**                          |
-  | `==`      | `=`     | `PropertyIsEqualTo`              |
-  | `!=`      | `<>`    | `PropertyIsNotEqualTo`           |
-  | `<`       | `<`     | `PropertyIsLessThan`             |
-  | `>`       | `>`     | `PropertyIsGreaterThan`          |
-  | `>=`      | `>=`    | `PropertyIsGreaterThanOrEqualTo` |
-  | `<=`      | `<=`    | `PropertyIsLessThanOrEqualTo`    |
-  | `%LIKE%`  | `LIKE`  | `PropertyIsLike`                 |
-  | `%ILIKE%` | `ILIKE` |                                  |
-  | `%in%`    | `IN`    | `PropertyIsEqualTo` and `Or`     |
-
-  To construct more complex queries, you can use the `filter` argument
-  to pass CQL queries directly. Also note that you can switch between
-  CQL and XML queries using `options(ffm_query_language = "xml")`. See
-  also `wfs_filter`.
+  provided, they will be chained with `AND`. For a list of supported
+  operators, see section 'Operators'.
 
 - filter:
 
@@ -112,13 +94,57 @@ wfs_filter(
 
 A CQL query or an XML query depending on the `lang` argument.
 
+## Details
+
+Queries passed to `...` can be combined using `&` and `|`, grouped with
+parentheses and negated with `!`. Use `is.na(col)` to test for NULL
+values. Multiple queries are joined with AND. Note that comparisons
+never match NULL values, so `!(col == "a")` does not return rows where
+`col` is NULL. Add `| is.na(col)` for that.
+
+## Operators
+
+The following operators and their respective equivalents in CQL and XML
+are supported:
+
+|  |  |  |
+|----|----|----|
+| **R** | **CQL** | **XML** |
+| `==` | `=` | `PropertyIsEqualTo` |
+| `!=` | `<>` | `PropertyIsNotEqualTo` |
+| `<` | `<` | `PropertyIsLessThan` |
+| `>` | `>` | `PropertyIsGreaterThan` |
+| `>=` | `>=` | `PropertyIsGreaterThanOrEqualTo` |
+| `<=` | `<=` | `PropertyIsLessThanOrEqualTo` |
+| `%LIKE%` | `LIKE` | `PropertyIsLike` |
+| `%ILIKE%` | `ILIKE` |  |
+| `%in%` | `IN` | `PropertyIsEqualTo` and `Or` |
+| [`is.na()`](https://rdrr.io/r/base/NA.html) | `IS NULL` | `PropertyIsNull` |
+| `!` | `NOT` | `Not` |
+| `&` | `AND` | `And` |
+| `|` | `OR` | `Or` |
+
+Queries using `%LIKE%` or `%ILIKE%` can use `*` or `%` as wildcards. For
+example, `"*burg"` would match various cities ending in "burg".
+
+In CQL, the order of operations can be controlled using parantheses. In
+XML, parantheses work, but have no practical effect.
+
+Note that comparisons never match missing values, so `!(col == "a")`
+does not return rows where `col` is `NA`. Add `| is.na(col)` to do that.
+
+To construct more complex queries, you can use the `filter` argument to
+pass raw CQL or XML directly. Also note that you can switch between CQL
+and XML queries using `options(ffm_query_language = "xml")`. See also
+`wfs_filter`.
+
 ## Examples
 
 ``` r
-# CQL and XML support mostly the same things
-wfs_filter(ags %LIKE% "05%", lang = "cql")
+# CQL and XML support mostly the same things.
+wfs_filter(ags %LIKE% "05*", lang = "cql")
 #> ags LIKE '05%' 
-wfs_filter(ags %LIKE% "05%", lang = "xml")
+wfs_filter(ags %LIKE% "05*", lang = "xml")
 #> <fes:Filter>
 #>   <fes:PropertyIsLike wildCard="*" singleChar="_" escapeChar="\">
 #>     <fes:ValueReference>ags</fes:ValueReference>
@@ -133,7 +159,7 @@ wfs_filter(bbox = bbox, lang = "xml")
 #> <fes:Filter>
 #>   <fes:Intersects>
 #>     <fes:ValueReference>geom</fes:ValueReference>
-#>     <gml:Polygon srsName="urn:ogc:def:crs:EPSG::25832" gml:id="file1cba5e551415.geom.0">
+#>     <gml:Polygon srsName="urn:ogc:def:crs:EPSG::25832" gml:id="file1f7027b184bf.geom.0">
 #>       <gml:exterior>
 #>         <gml:LinearRing>
 #>           <gml:posList>5 50 7 50 7 52 5 52 5 50</gml:posList>
@@ -143,9 +169,19 @@ wfs_filter(bbox = bbox, lang = "xml")
 #>   </fes:Intersects>
 #> </fes:Filter> 
 
-# Using `filter`, more complex queries can be built
-wfs_filter(ars %LIKE% "%0", filter = "regierungs NOT IS NULL")
-#> ars LIKE '%0' AND regierungs NOT IS NULL 
+# Using `filter`, more complex queries can be built.
+wfs_filter(ars %LIKE% "*0", filter = "regierungs IS NOT NULL")
+#> ars LIKE '%0' AND regierungs IS NOT NULL 
+
+# Negation, NULL tests and logical operators are supported.
+wfs_filter(!(gen %LIKE% "Xanten"), !is.na(kreis))
+#> NOT (gen LIKE 'Xanten') AND NOT (kreis IS NULL) 
+wfs_filter((sn_l == 5 | sn_l == 6) & is.na(kreis))
+#> (sn_l = 5 OR sn_l = 6) AND kreis IS NULL 
+
+# In CQL, the order of operations can be specified using parantheses.
+wfs_filter((ags %LIKE% "05*" | ags %LIKE% "06*") & is.na(kreis), lang = "cql")
+#> (ags LIKE '05%' OR ags LIKE '06%') AND kreis IS NULL 
 
 wfs_filter(
   filter = "<fes:Not>

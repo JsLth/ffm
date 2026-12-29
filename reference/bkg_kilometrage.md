@@ -23,31 +23,12 @@ bkg_kilometrage(
 
 - ...:
 
-  Used to construct CQL filters. Dot arguments accept an R-like syntax
-  that is converted to CQL queries internally. These queries basically
+  Used to construct filters. Dot arguments accept an R-like syntax that
+  is converted to CQL or XML queries internally. These queries basically
   consist of a property name on the left, an aribtrary vector on the
   right, and an operator that links both sides. If multiple queries are
-  provided, they will be chained with `AND`. The following operators and
-  their respective equivalents in CQL and XML are supported:
-
-  |           |         |                                  |
-  |-----------|---------|----------------------------------|
-  | **R**     | **CQL** | **XML**                          |
-  | `==`      | `=`     | `PropertyIsEqualTo`              |
-  | `!=`      | `<>`    | `PropertyIsNotEqualTo`           |
-  | `<`       | `<`     | `PropertyIsLessThan`             |
-  | `>`       | `>`     | `PropertyIsGreaterThan`          |
-  | `>=`      | `>=`    | `PropertyIsGreaterThanOrEqualTo` |
-  | `<=`      | `<=`    | `PropertyIsLessThanOrEqualTo`    |
-  | `%LIKE%`  | `LIKE`  | `PropertyIsLike`                 |
-  | `%ILIKE%` | `ILIKE` |                                  |
-  | `%in%`    | `IN`    | `PropertyIsEqualTo` and `Or`     |
-
-  To construct more complex queries, you can use the `filter` argument
-  to pass CQL queries directly. Also note that you can switch between
-  CQL and XML queries using `options(ffm_query_language = "xml")`. See
-  also
-  [`wfs_filter`](https://jslth.github.io/ffm/reference/wfs_filter.md).
+  provided, they will be chained with `AND`. For a list of supported
+  operators, see section 'Operators'.
 
 - bbox:
 
@@ -152,7 +133,5 @@ Other points of interest:
 ``` r
 # Get the kilometrage of the A2 motorway
 a2 <- bkg_kilometrage(bez == "A2")
-#> Error in if (grepl("<|>", filter)) {    return("xml")}: argument is of length zero
 plot(a2["kilometer"], pch = 16)
-#> Error in h(simpleError(msg, call)): error in evaluating the argument 'x' in selecting a method for function 'plot': object 'a2' not found
 ```

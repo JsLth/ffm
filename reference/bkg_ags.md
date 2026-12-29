@@ -18,31 +18,12 @@ bkg_ars(..., filter = NULL, properties = NULL, max = NULL)
 
 - ...:
 
-  Used to construct CQL filters. Dot arguments accept an R-like syntax
-  that is converted to CQL queries internally. These queries basically
+  Used to construct filters. Dot arguments accept an R-like syntax that
+  is converted to CQL or XML queries internally. These queries basically
   consist of a property name on the left, an aribtrary vector on the
   right, and an operator that links both sides. If multiple queries are
-  provided, they will be chained with `AND`. The following operators and
-  their respective equivalents in CQL and XML are supported:
-
-  |           |         |                                  |
-  |-----------|---------|----------------------------------|
-  | **R**     | **CQL** | **XML**                          |
-  | `==`      | `=`     | `PropertyIsEqualTo`              |
-  | `!=`      | `<>`    | `PropertyIsNotEqualTo`           |
-  | `<`       | `<`     | `PropertyIsLessThan`             |
-  | `>`       | `>`     | `PropertyIsGreaterThan`          |
-  | `>=`      | `>=`    | `PropertyIsGreaterThanOrEqualTo` |
-  | `<=`      | `<=`    | `PropertyIsLessThanOrEqualTo`    |
-  | `%LIKE%`  | `LIKE`  | `PropertyIsLike`                 |
-  | `%ILIKE%` | `ILIKE` |                                  |
-  | `%in%`    | `IN`    | `PropertyIsEqualTo` and `Or`     |
-
-  To construct more complex queries, you can use the `filter` argument
-  to pass CQL queries directly. Also note that you can switch between
-  CQL and XML queries using `options(ffm_query_language = "xml")`. See
-  also
-  [`wfs_filter`](https://jslth.github.io/ffm/reference/wfs_filter.md).
+  provided, they will be chained with `AND`. For a list of supported
+  operators, see section 'Operators'.
 
 - filter:
 
@@ -73,6 +54,42 @@ querying using CQL or XML, `bkg_ags` and `bkg_ars` (using the GNDE
 service) ONLY support XML. This has implications for the allowed query
 filters (see
 [`wfs_filter`](https://jslth.github.io/ffm/reference/wfs_filter.md)).
+
+## Operators
+
+The following operators and their respective equivalents in CQL and XML
+are supported:
+
+|  |  |  |
+|----|----|----|
+| **R** | **CQL** | **XML** |
+| `==` | `=` | `PropertyIsEqualTo` |
+| `!=` | `<>` | `PropertyIsNotEqualTo` |
+| `<` | `<` | `PropertyIsLessThan` |
+| `>` | `>` | `PropertyIsGreaterThan` |
+| `>=` | `>=` | `PropertyIsGreaterThanOrEqualTo` |
+| `<=` | `<=` | `PropertyIsLessThanOrEqualTo` |
+| `%LIKE%` | `LIKE` | `PropertyIsLike` |
+| `%ILIKE%` | `ILIKE` |  |
+| `%in%` | `IN` | `PropertyIsEqualTo` and `Or` |
+| [`is.na()`](https://rdrr.io/r/base/NA.html) | `IS NULL` | `PropertyIsNull` |
+| `!` | `NOT` | `Not` |
+| `&` | `AND` | `And` |
+| `|` | `OR` | `Or` |
+
+Queries using `%LIKE%` or `%ILIKE%` can use `*` or `%` as wildcards. For
+example, `"*burg"` would match various cities ending in "burg".
+
+In CQL, the order of operations can be controlled using parantheses. In
+XML, parantheses work, but have no practical effect.
+
+Note that comparisons never match missing values, so `!(col == "a")`
+does not return rows where `col` is `NA`. Add `| is.na(col)` to do that.
+
+To construct more complex queries, you can use the `filter` argument to
+pass raw CQL or XML directly. Also note that you can switch between CQL
+and XML queries using `options(ffm_query_language = "xml")`. See also
+[`wfs_filter`](https://jslth.github.io/ffm/reference/wfs_filter.md).
 
 ## See also
 

@@ -72,16 +72,12 @@ linear referencing systems (LRS).</p>
 
 
 <dl><dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>Used to construct CQL filters. Dot arguments accept an R-like
-syntax that is converted to CQL queries internally. These queries basically
-consist of a property name on the left, an aribtrary vector on the right,
-and an operator that links both sides. If multiple queries are provided,
-they will be chained with <code>AND</code>. The following operators and their
-respective equivalents in CQL and XML are supported:</p>
-<table class="table table"><tr><td><strong>R</strong></td><td><strong>CQL</strong></td><td><strong>XML</strong></td></tr><tr><td><code>==</code></td><td><code>=</code></td><td><code>PropertyIsEqualTo</code></td></tr><tr><td><code>!=</code></td><td><code>&lt;&gt;</code></td><td><code>PropertyIsNotEqualTo</code></td></tr><tr><td><code>&lt;</code></td><td><code>&lt;</code></td><td><code>PropertyIsLessThan</code></td></tr><tr><td><code>&gt;</code></td><td><code>&gt;</code></td><td><code>PropertyIsGreaterThan</code></td></tr><tr><td><code>&gt;=</code></td><td><code>&gt;=</code></td><td><code>PropertyIsGreaterThanOrEqualTo</code></td></tr><tr><td><code>&lt;=</code></td><td><code>&lt;=</code></td><td><code>PropertyIsLessThanOrEqualTo</code></td></tr><tr><td><code>%LIKE%</code></td><td><code>LIKE</code></td><td><code>PropertyIsLike</code></td></tr><tr><td><code>%ILIKE%</code></td><td><code>ILIKE</code></td><td></td></tr><tr><td><code>%in%</code></td><td><code>IN</code></td><td><code>PropertyIsEqualTo</code> and <code>Or</code></td></tr></table><p>To construct more complex queries, you can use the <code>filter</code> argument
-to pass CQL queries directly. Also note that you can switch between
-CQL and XML queries using <code>options(ffm_query_language = "xml")</code>.
-See also <code><a href="wfs_filter.html">wfs_filter</a></code>.</p></dd>
+<dd><p>Used to construct filters. Dot arguments accept an R-like
+syntax that is converted to CQL or XML queries internally. These queries
+basically consist of a property name on the left, an aribtrary vector on the
+right, and an operator that links both sides. If multiple queries are provided,
+they will be chained with <code>AND</code>. For a list of supported operators, see
+section 'Operators'.</p></dd>
 
 
 <dt id="arg-bbox">bbox<a class="anchor" aria-label="anchor" href="#arg-bbox"></a></dt>
@@ -175,9 +171,8 @@ or <code>options(ffm_query_language = "cql")</code>.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># Get the kilometrage of the A2 motorway</span></span></span>
 <span class="r-in"><span><span class="va">a2</span> <span class="op">&lt;-</span> <span class="fu">bkg_kilometrage</span><span class="op">(</span><span class="va">bez</span> <span class="op">==</span> <span class="st">"A2"</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in if (grepl("&lt;|&gt;", filter)) {    return("xml")}:</span> argument is of length zero</span>
 <span class="r-in"><span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">a2</span><span class="op">[</span><span class="st">"kilometer"</span><span class="op">]</span>, pch <span class="op">=</span> <span class="fl">16</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in h(simpleError(msg, call)):</span> error in evaluating the argument 'x' in selecting a method for function 'plot': object 'a2' not found</span>
+<span class="r-plt img"><img src="bkg_kilometrage-1.png" alt="" width="700" height="433"></span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
